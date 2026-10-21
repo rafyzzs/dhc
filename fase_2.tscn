@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://uxh1usc15dhw"]
+
+[ext_resource type="Script" uid="uid://dpnfppe6t58uq" path="res://fase_2.gd" id="1_k083c"]
+
+[node name="Fase2" type="Control" unique_id=675576583]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_k083c")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=2021228277]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ScrollContainer" unique_id=1569115515]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 2
+text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque congue metus purus, sit amet iaculis ligula consequat ut. Morbi eget gravida eros. Etiam congue augue eget scelerisque euismod. Sed est massa, molestie eu sem a, imperdiet vehicula magna. Donec luctus dolor vitae varius porta. Sed metus nisl, egestas quis ante ac, faucibus luctus risus. Etiam in congue justo. Ut purus augue, fermentum sed dui sed, placerat mollis neque. Sed eget leo at odio imperdiet vestibulum. Donec placerat convallis felis, sed accumsan augue. Nulla facilisi. Nunc ornare ligula eu congue euismod. Donec bibendum sem nec ligula auctor, a vulputate enim ultrices. Aliquam ornare ante vitae nunc gravida, vel maximus dui malesuada. Maecenas id metus posuere, sollicitudin justo eget, luctus lacus. Donec dignissim arcu eu nibh ultricies euismod."
+autowrap_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=476950539]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CheckBox" type="CheckBox" parent="VBoxContainer" unique_id=1096417457]
+layout_mode = 2
+text = "Eu NÃO discordo em NÃO recusar os termos"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=195155943]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1880302961]
+layout_mode = 2
+disabled = true
+text = "Recusar"
+
+[node name="Button2" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1393011716]
+layout_mode = 2
+text = "Prosseguir"
+
+[connection signal="toggled" from="VBoxContainer/CheckBox" to="." method="_on_check_box_toggled"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/Button2" to="." method="_on_button_2_pressed"]
