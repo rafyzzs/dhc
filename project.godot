@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="DHC"
-run/main_scene="uid://cy53land4hn0g"
+run/main_scene="uid://bvxebi1eqsjmw"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -21,6 +21,9 @@ GameManager="*uid://ccywc5vgvq42q"
 
 [display]
 
+window/size/viewport_width=1800
+window/size/viewport_height=900
+window/size/mode=2
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

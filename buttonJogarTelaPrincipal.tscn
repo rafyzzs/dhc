@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bvgn8hb7dodw5"]
+
+[ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="1_fu86m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lb403"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_right = 5
+border_color = Color(0.3882353, 0.98039216, 0.99607843, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1odsn"]
+border_width_left = 5
+border_width_right = 5
+border_color = Color(0.4862745, 0.4862745, 0.4862745, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fu86m"]
+border_width_left = 5
+border_width_right = 5
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="Button" type="Button" unique_id=395566915]
+offset_left = 406.0
+offset_top = 213.0
+offset_right = 566.0
+offset_bottom = 259.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_fu86m")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_lb403")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1odsn")
+theme_override_styles/hover = SubResource("StyleBoxFlat_fu86m")
+text = "JOGAR"
