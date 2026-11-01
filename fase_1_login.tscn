@@ -1,12 +1,28 @@
 [gd_scene format=3 uid="uid://cy53land4hn0g"]
 
 [ext_resource type="Script" uid="uid://n6x4j2jjow02" path="res://fase_1_login.gd" id="1_m88ms"]
+[ext_resource type="Texture2D" uid="uid://cubdtq5d87x3x" path="res://artes/cadastrotela1.jpg" id="2_mlqxm"]
+[ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="3_pd0me"]
+[ext_resource type="FontFile" uid="uid://8a8g8y17kmul" path="res://stairsnslabs/stairsnslabs.ttf" id="4_8xjih"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gnq5l"]
-bg_color = Color(0, 0.78431374, 0, 1)
+[sub_resource type="LabelSettings" id="LabelSettings_ahknw"]
+font = ExtResource("3_pd0me")
+font_size = 80
+font_color = Color(0, 0.5137255, 0, 1)
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ahknw"]
-bg_color = Color(0.659471, 0.6474137, 0.62522244, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lw6g8"]
+bg_color = Color(0.7792914, 0.7792914, 0.7792912, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_pd0me"]
+font = ExtResource("4_8xjih")
+font_color = Color(0, 0, 0, 1)
 
 [node name="Fase1" type="Control" unique_id=1364860191]
 layout_mode = 3
@@ -17,56 +33,141 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_m88ms")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=1109351831]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1156522120]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_mlqxm")
+expand_mode = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2070186282]
+[node name="Label" type="Label" parent="." unique_id=624597482]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -75.0
+offset_right = 75.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "TELA DE CADASTRO"
+label_settings = SubResource("LabelSettings_ahknw")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=684193803]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -497.0
+offset_top = -227.0
+offset_right = 497.0
+offset_bottom = 227.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_lw6g8")
 
-[node name="Label" type="Label" parent="VBoxContainer" unique_id=1747896346]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1625618367]
 layout_mode = 2
-text = "Faça seu login"
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
-[node name="LineEdit" type="LineEdit" parent="VBoxContainer" unique_id=1231544329]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=709211095]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
-text = "E-mail"
-placeholder_text = "E-mail"
+theme_override_constants/separation = 20
 
-[node name="LineEdit2" type="LineEdit" parent="VBoxContainer" unique_id=1374652169]
+[node name="CorpoFormulario" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1829723957]
 layout_mode = 2
-text = "Senha"
+
+[node name="CamposInput" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario" unique_id=243948632]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput" unique_id=548773544]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput/HBoxContainer" unique_id=1221409323]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Se cadastre"
+label_settings = SubResource("LabelSettings_pd0me")
+
+[node name="LineEdit2" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput" unique_id=431731963]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_vertical = 0
+placeholder_text = "Nome"
+
+[node name="LineEdit" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput" unique_id=1872459248]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
 placeholder_text = "Senha"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1260385680]
+[node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput" unique_id=768135608]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+text = "Cadastrar"
+
+[node name="MarginContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario" unique_id=822709797]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control" type="Control" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer" unique_id=157762026]
+custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
 
-[node name="botaoLimpar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1711926606]
-custom_minimum_size = Vector2(200, 80)
+[node name="ScrollContainer" type="ScrollContainer" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer" unique_id=1931244983]
+custom_minimum_size = Vector2(500, 300)
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_gnq5l")
-text = "LIMPAR"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 3
 
-[node name="botaoEntrar" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1483195473]
-custom_minimum_size = Vector2(200, 80)
+[node name="ListaDeRegras" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer" unique_id=71282547]
 layout_mode = 2
-theme_override_styles/normal = SubResource("StyleBoxFlat_ahknw")
-text = "entrar"
 
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/botaoLimpar" to="." method="_on_botao_limpar_pressed"]
-[connection signal="pressed" from="VBoxContainer/HBoxContainer/botaoEntrar" to="." method="_on_botao_entrar_pressed"]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=936833047]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Deve conter um número"
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=525803398]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Deve ter uma letra minúscula"
+
+[node name="Label3" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=423440344]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Deve ter a letra R pelo menos duas vezes"
+
+[node name="Label4" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=1608494194]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Deve usar o mesmo número duas vezes seguidas"
+
+[node name="Label5" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=1716494747]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Deve ter o ano atual"
+
+[node name="Label6" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=118693420]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Deve ter menos que 13 caracteres"
+
+[node name="Label7" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=989164264]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 2
+text = "Deve ter um algarismo romano"
