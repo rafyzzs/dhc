@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cy43sl3lab232"]
+
+[ext_resource type="Script" uid="uid://bwu8fj3ic7off" path="res://fase_3_volume.gd" id="1_d87gn"]
+[ext_resource type="Texture2D" uid="uid://cqgwk3tnng0d1" path="res://assets/fundo_fase_3.png" id="2_hou47"]
+[ext_resource type="Texture2D" uid="uid://yfgwvc44t3wu" path="res://assets/flor.png" id="2_q0fkl"]
+[ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="3_1ar3u"]
+[ext_resource type="FontFile" uid="uid://8a8g8y17kmul" path="res://stairsnslabs/stairsnslabs.ttf" id="5_pxyct"]
+
+[node name="Fase3Volume" type="Control" unique_id=3208564]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d87gn")
+
+[node name="Fundo" type="TextureRect" parent="." unique_id=765925163]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -107.0
+offset_right = 1850.6023
+offset_bottom = 935.0
+mouse_filter = 2
+texture = ExtResource("2_hou47")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VolumeBar" type="ProgressBar" parent="." unique_id=2069997806]
+layout_mode = 0
+offset_left = 700.0
+offset_top = 80.0
+offset_right = 1100.0
+offset_bottom = 115.0
+step = 10.0
+
+[node name="VolumeTitulo" type="Label" parent="." unique_id=1889157340]
+layout_mode = 0
+offset_left = 757.0
+offset_top = 28.0
+offset_right = 1045.0
+offset_bottom = 61.0
+theme_override_fonts/font = ExtResource("3_1ar3u")
+theme_override_font_sizes/font_size = 36
+text = "VOLUME DO JOGO"
+
+[node name="EquationLabel" type="Label" parent="." unique_id=1744450815]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 242.0
+offset_right = 1200.0
+offset_bottom = 322.0
+theme_override_fonts/font = ExtResource("3_1ar3u")
+theme_override_font_sizes/font_size = 48
+text = "5 + 3 = ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="AnswerInput" type="LineEdit" parent="." unique_id=1975407701]
+layout_mode = 0
+offset_left = 675.0
+offset_top = 400.0
+offset_right = 1125.0
+offset_bottom = 465.0
+theme_override_fonts/font = ExtResource("3_1ar3u")
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Digite sua resposta"
+alignment = 1
+max_length = 10
+
+[node name="ConfirmButton" type="Button" parent="." unique_id=1538812717]
+layout_mode = 0
+offset_left = 750.0
+offset_top = 510.0
+offset_right = 1050.0
+offset_bottom = 580.0
+theme_override_fonts/font = ExtResource("3_1ar3u")
+theme_override_font_sizes/font_size = 24
+text = "CONFIRMAR"
+
+[node name="InstructionLabel" type="Label" parent="." unique_id=1397291069]
+layout_mode = 0
+offset_left = 551.0
+offset_top = 330.0
+offset_right = 1251.0
+offset_bottom = 370.0
+theme_override_fonts/font = ExtResource("3_1ar3u")
+theme_override_font_sizes/font_size = 24
+text = "Responda para aumentar o volume em 10%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlowerButton" type="TextureButton" parent="." unique_id=1332633984]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 741.0
+offset_right = 91.0
+offset_bottom = 867.825
+texture_normal = ExtResource("2_q0fkl")
+stretch_mode = 5
+
+[node name="HiddenInstructionLabel" type="Label" parent="." unique_id=1265422933]
+layout_mode = 0
+offset_left = 794.0
+offset_top = 843.0
+offset_right = 1359.0
+offset_bottom = 873.0
+theme_override_fonts/font = ExtResource("5_pxyct")
+theme_override_font_sizes/font_size = 6
+text = "*Multiplique a resposta final por -1."
+horizontal_alignment = 2

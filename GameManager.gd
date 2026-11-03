@@ -8,7 +8,8 @@ var current_level_index: int = 0
 # Array contendo o caminho para cada tela de interface, na ordem do jogo
 var levels: Array[String] = [
 	"res://fase_1_login.tscn",
-	"res://fase_2.tscn"
+	"res://fase_2.tscn",
+	"res://fase_3_volume.tscn"
 ]
 
 func _process(delta: float) -> void:
