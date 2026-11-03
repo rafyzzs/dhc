@@ -1,82 +1,280 @@
 [gd_scene format=3 uid="uid://uxh1usc15dhw"]
 
 [ext_resource type="Script" uid="uid://dpnfppe6t58uq" path="res://fase_2.gd" id="1_k083c"]
+[ext_resource type="Texture2D" uid="uid://cr22ew8w181lq" path="res://artes/Cenarios/thumb-1920-860645.png" id="2_iolds"]
+[ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="3_u0tcw"]
+[ext_resource type="Texture2D" uid="uid://6nlupsbkqcod" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Containers/SimpleColorContainers/SimpleColorContainer1_yellow.png" id="4_2am8a"]
+[ext_resource type="Texture2D" uid="uid://dpyvadkyrhn4c" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Containers/SimpleColorContainers/SimpleColorContainer1_purple.png" id="5_cjr2x"]
+[ext_resource type="Texture2D" uid="uid://cfcfe7dnao3by" path="res://assets/Captura de tela 2026-11-03 171818.png" id="7_2am8a"]
+[ext_resource type="Texture2D" uid="uid://cenn6aw6ihgbg" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Buttons/ButtonsBuild/Yes2Button.png" id="7_y30lw"]
+[ext_resource type="Script" uid="uid://ryafgga1fbi8" path="res://personagem.gd" id="8_bsee3"]
+[ext_resource type="Texture2D" uid="uid://cwv380vert404" path="res://assets/164-1648710_8-bit-mario-by-pokedude911-super-mario-bros.png" id="8_cjr2x"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_ahknw"]
-font_size = 36
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxik6"]
+texture = ExtResource("4_2am8a")
 
-[node name="Fase2" type="Control" unique_id=675576583]
-custom_minimum_size = Vector2(0, 0.025)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2jx8q"]
+size = Vector2(144.75, 230)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gnq5l"]
+font = ExtResource("3_u0tcw")
+font_size = 60
+outline_size = 19
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lw6g8"]
+font = ExtResource("3_u0tcw")
+font_size = 140
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xe686"]
+texture = ExtResource("5_cjr2x")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u7gu3"]
+size = Vector2(175, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahknw"]
+size = Vector2(1913, 136)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gnq5l"]
+size = Vector2(335, 51)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lw6g8"]
+size = Vector2(344.5, 53)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oe5rx"]
+size = Vector2(67, 72)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gh3xb"]
+size = Vector2(96, 136)
+
+[node name="Control" type="Control" unique_id=1771902197]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -516.0
-offset_top = -264.0
-offset_right = -516.0
-offset_bottom = -264.0
+offset_left = -4.0
+offset_top = -4.0
+offset_right = -4.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k083c")
 
-[node name="VBoxContainerPrincipal" type="VBoxContainer" parent="." unique_id=8912108]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=828059834]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -60.0
+offset_top = -90.0
+offset_right = 60.0
+offset_bottom = 90.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_iolds")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=1411384032]
+layout_mode = 0
+offset_left = 1484.0
+offset_top = 258.0
+offset_right = 1746.0
+offset_bottom = 358.0
+color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=433952727]
+layout_mode = 0
+offset_left = 1003.0
+offset_top = 238.0
+offset_right = 1863.0
+offset_bottom = 762.0
+color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+
+[node name="ColorRect3" type="ColorRect" parent="." unique_id=1134062810]
+layout_mode = 0
+offset_left = 964.0
+offset_top = 555.0
+offset_right = 1235.0
+offset_bottom = 636.0
+color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1143756377]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
+offset_left = -780.5
+offset_top = -117.0
+offset_right = 780.5
+offset_bottom = 117.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 50
 
-[node name="LabelTitulo" type="Label" parent="VBoxContainerPrincipal" unique_id=860660941]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=2037712271]
 layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="LabelAntes1" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=124921283]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 30
+text = "Data1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelAntes2" type="Label" parent="HBoxContainer/VBoxContainer" unique_id=834548110]
+layout_mode = 2
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 30
+text = "Data2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Antes" type="Button" parent="HBoxContainer" unique_id=1833824995]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_qxik6")
+text = "ANTES"
+
+[node name="AreaAntes" type="Area2D" parent="HBoxContainer/Antes" unique_id=1198684438]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HBoxContainer/Antes/AreaAntes" unique_id=1397912536]
+position = Vector2(72.125, 117)
+shape = SubResource("RectangleShape2D_2jx8q")
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer" unique_id=795283947]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Aniversario" type="Label" parent="HBoxContainer/VBoxContainer3" unique_id=1637608659]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_outline_size = 0
 text = "Esse é seu aniversário?"
+label_settings = SubResource("LabelSettings_gnq5l")
+
+[node name="Data" type="Label" parent="HBoxContainer/VBoxContainer3" unique_id=482995558]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_constants/shadow_outline_size = 0
+text = "Data"
+label_settings = SubResource("LabelSettings_lw6g8")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tentativa" type="Label" parent="HBoxContainer/VBoxContainer3" unique_id=1786699556]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 50
+text = "TENTATIVA"
 horizontal_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainerPrincipal" unique_id=1341601553]
-layout_mode = 2
-theme_override_constants/separation = 15
+[node name="Yes2Button" type="Sprite2D" parent="HBoxContainer/VBoxContainer3" unique_id=63889574]
+position = Vector2(1206.5, 458)
+scale = Vector2(4.4891315, 3.861111)
+texture = ExtResource("7_y30lw")
 
-[node name="VBoxAntes" type="VBoxContainer" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=606743319]
+[node name="Depois" type="Button" parent="HBoxContainer" unique_id=671839419]
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxTexture_xe686")
+text = "DEPOIS"
 
-[node name="LabelAntes1" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxAntes" unique_id=1956926720]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.4506483, 0.4506483, 0.45064825, 1)
-horizontal_alignment = 2
+[node name="AreaDepois" type="Area2D" parent="HBoxContainer/Depois" unique_id=580017712]
 
-[node name="LabelAntes2" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxAntes" unique_id=1505293744]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.44705883, 0.44705883, 0.44705883, 1)
-horizontal_alignment = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HBoxContainer/Depois/AreaDepois" unique_id=1934657757]
+position = Vector2(89, 114)
+shape = SubResource("RectangleShape2D_u7gu3")
 
-[node name="BtnAntes" type="Button" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1400732881]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HBoxContainer" unique_id=2003437179]
 layout_mode = 2
-text = "Antes"
+theme_override_constants/separation = 100
 
-[node name="LabelData" type="Label" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1645523378]
+[node name="LabelDepois1" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=219083443]
 layout_mode = 2
-label_settings = SubResource("LabelSettings_ahknw")
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 30
+text = "Data1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="BtnDepois" type="Button" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1299042495]
+[node name="LabelDepois2" type="Label" parent="HBoxContainer/VBoxContainer2" unique_id=1268997083]
 layout_mode = 2
-text = "Depois"
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 30
+text = "Data2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="VBoxDepois" type="VBoxContainer" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1740474783]
-layout_mode = 2
+[node name="BotaoYes" type="Button" parent="." unique_id=1551025970]
+visible = false
+layout_mode = 0
+offset_left = 1608.0
+offset_top = 740.0
+offset_right = 1805.0
+offset_bottom = 833.0
 
-[node name="LabelDepois1" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxDepois" unique_id=338845783]
-layout_mode = 2
+[node name="Chao" type="StaticBody2D" parent="." unique_id=54532234]
+position = Vector2(-2, 2)
 
-[node name="LabelDepois2" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxDepois" unique_id=1008743139]
-layout_mode = 2
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Chao" unique_id=1287083207]
+position = Vector2(897, 954)
+shape = SubResource("RectangleShape2D_ahknw")
 
-[node name="LabelTentativas" type="Label" parent="VBoxContainerPrincipal" unique_id=44727770]
-layout_mode = 2
-text = "0 Tentativas"
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Chao" unique_id=2072920435]
+position = Vector2(739, 707)
+shape = SubResource("RectangleShape2D_gnq5l")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Chao" unique_id=1249143281]
+position = Vector2(1310.75, 661.5)
+shape = SubResource("RectangleShape2D_lw6g8")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Chao" unique_id=377620030]
+position = Vector2(1704.5, 595)
+shape = SubResource("RectangleShape2D_oe5rx")
+
+[node name="CapturaDeTela20261103171818" type="Sprite2D" parent="." unique_id=915446409]
+position = Vector2(735, 704)
+scale = Vector2(2.318493, 2.5192306)
+texture = ExtResource("7_2am8a")
+
+[node name="CapturaDeTela20261103171819" type="Sprite2D" parent="." unique_id=89865796]
+position = Vector2(1306, 665)
+scale = Vector2(2.318493, 2.5192306)
+texture = ExtResource("7_2am8a")
+
+[node name="Personagem" type="CharacterBody2D" parent="." unique_id=2076239444]
+script = ExtResource("8_bsee3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Personagem" unique_id=1412209792]
+position = Vector2(84.00001, 821)
+scale = Vector2(0.3363787, 0.34975055)
+texture = ExtResource("8_cjr2x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Personagem" unique_id=2013677249]
+position = Vector2(82, 818)
+shape = SubResource("RectangleShape2D_gh3xb")
+
+[connection signal="body_entered" from="HBoxContainer/Antes/AreaAntes" to="." method="_on_area_antes_body_entered"]
+[connection signal="body_entered" from="HBoxContainer/Depois/AreaDepois" to="." method="_on_area_depois_body_entered"]
