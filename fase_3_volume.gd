@@ -8,6 +8,8 @@ extends Control
 @onready var instruction_label: Label = $InstructionLabel
 @onready var flower_button: TextureButton = $FlowerButton
 @onready var hidden_instruction_label: Label = $HiddenInstructionLabel
+@onready var subtitle_label: Label = $SubtitlePanel/SubtitleLabel
+@onready var audio_player: AudioStreamPlayer = $AudioPlayer
 
 var volume_atual: int = 0
 var etapa_atual: int = 0
@@ -27,9 +29,17 @@ var equacoes = [
 	{"pergunta": "8 × 7 = ?", "resposta": 56}
 ]
 
+const AUDIO_NORMAL = preload("res://assets/audios/instrucao_normal.mp3")
+const AUDIO_FINAL = preload("res://assets/audios/instrucao_final.mp3")
+
+const TEXTO_NORMAL = "Parabéns por completar esta etapa! Agora resolva a próxima conta para receber a próxima instrução."
+
+const TEXTO_FINAL = "Parabéns por completar a fase! Para passar para o próximo nível, basta clicar na flor que sempre esteve por aqui, no canto inferior esquerdo da tela."
+
 func _ready() -> void:
 	volume_bar.value = 0
 	mostrar_equacao()
+	subtitle_label.text = "Resolva a conta para aumentar o volume e ouvir as intruções."
 
 	confirm_button.pressed.connect(verificar_resposta)
 	answer_input.text_submitted.connect(
@@ -73,6 +83,7 @@ func mostrar_equacao() -> void:
 
 
 
+
 func verificar_resposta() -> void:
 	var texto = answer_input.text.strip_edges()
 
@@ -85,10 +96,13 @@ func verificar_resposta() -> void:
 			volume_atual = 100
 			etapa_atual = equacoes.size()
 			volume_bar.value = 100
+
 			mostrar_equacao()
 			liberar_flor()
+			reproduzir_instrucao()
 
 			print("Você descobriu a pegadinha! Volume em 100%!")
+
 		else:
 			# Se acertar, volta para 10%
 			GameManager.register_error()
@@ -96,7 +110,9 @@ func verificar_resposta() -> void:
 			volume_atual = 10
 			etapa_atual = 1
 			volume_bar.value = 10
+
 			mostrar_equacao()
+			reproduzir_instrucao()
 
 			print("Pegadinha! Resposta correta, volume voltou para 10%!")
 
@@ -116,6 +132,8 @@ func verificar_resposta() -> void:
 		reiniciar_desafio()
 
 
+
+
 func aumentar_volume() -> void:
 	volume_atual = min(volume_atual + 10, 100)
 	volume_bar.value = volume_atual
@@ -123,10 +141,13 @@ func aumentar_volume() -> void:
 	etapa_atual += 1
 	mostrar_equacao()
 
-	print("Volume atual: ", volume_atual, "%")
-	
 	if volume_atual >= 100:
 		liberar_flor()
+
+	reproduzir_instrucao()
+
+	print("Volume atual: ", volume_atual, "%")
+
 
 
 func reiniciar_desafio() -> void:
@@ -137,6 +158,8 @@ func reiniciar_desafio() -> void:
 	volume_bar.value = 0
 
 	mostrar_equacao()
+	audio_player.stop()
+	subtitle_label.text = "Volume reiniciado! Resolva a primeira conta novamente."
 
 	print("Resposta incorreta! Volume reiniciado.")
 	
@@ -147,3 +170,24 @@ func liberar_flor() -> void:
 func _on_flower_button_pressed() -> void:
 	if volume_atual >= 100:
 		GameManager.advance_level()
+
+
+func reproduzir_instrucao() -> void:
+	audio_player.stop()
+
+	if volume_atual >= 100:
+		subtitle_label.text = TEXTO_FINAL
+		audio_player.stream = AUDIO_FINAL
+	else:
+		subtitle_label.text = TEXTO_NORMAL
+		audio_player.stream = AUDIO_NORMAL
+
+	# Converte a porcentagem em intensidade sonora
+	if volume_atual <= 0:
+		audio_player.volume_db = -80.0
+		return
+
+	var volume_linear: float = volume_atual / 100.0
+	audio_player.volume_db = linear_to_db(volume_linear)
+
+	audio_player.play()
