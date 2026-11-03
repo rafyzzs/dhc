@@ -2,23 +2,81 @@
 
 [ext_resource type="Script" uid="uid://dpnfppe6t58uq" path="res://fase_2.gd" id="1_k083c"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_ahknw"]
+font_size = 36
+font_color = Color(0, 0, 0, 1)
+
 [node name="Fase2" type="Control" unique_id=675576583]
+custom_minimum_size = Vector2(0, 0.025)
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -516.0
+offset_top = -264.0
+offset_right = -516.0
+offset_bottom = -264.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_k083c")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2080781371]
+[node name="VBoxContainerPrincipal" type="VBoxContainer" parent="." unique_id=8912108]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 20
-theme_override_constants/margin_bottom = 20
+
+[node name="LabelTitulo" type="Label" parent="VBoxContainerPrincipal" unique_id=860660941]
+layout_mode = 2
+text = "Esse é seu aniversário?"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainerPrincipal" unique_id=1341601553]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="VBoxAntes" type="VBoxContainer" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=606743319]
+layout_mode = 2
+
+[node name="LabelAntes1" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxAntes" unique_id=1956926720]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4506483, 0.4506483, 0.45064825, 1)
+horizontal_alignment = 2
+
+[node name="LabelAntes2" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxAntes" unique_id=1505293744]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.44705883, 0.44705883, 0.44705883, 1)
+horizontal_alignment = 2
+
+[node name="BtnAntes" type="Button" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1400732881]
+layout_mode = 2
+text = "Antes"
+
+[node name="LabelData" type="Label" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1645523378]
+layout_mode = 2
+label_settings = SubResource("LabelSettings_ahknw")
+
+[node name="BtnDepois" type="Button" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1299042495]
+layout_mode = 2
+text = "Depois"
+
+[node name="VBoxDepois" type="VBoxContainer" parent="VBoxContainerPrincipal/HBoxContainer" unique_id=1740474783]
+layout_mode = 2
+
+[node name="LabelDepois1" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxDepois" unique_id=338845783]
+layout_mode = 2
+
+[node name="LabelDepois2" type="Label" parent="VBoxContainerPrincipal/HBoxContainer/VBoxDepois" unique_id=1008743139]
+layout_mode = 2
+
+[node name="LabelTentativas" type="Label" parent="VBoxContainerPrincipal" unique_id=44727770]
+layout_mode = 2
+text = "0 Tentativas"
