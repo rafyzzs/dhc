@@ -20,11 +20,13 @@ var historico_antes: Array = []
 var historico_depois: Array = []
 var meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
 
+# Variável que controla se o botão pode ser apertado novamente
+var pode_acionar: bool = true
+
 func _ready():
 	tempo_minimo = Time.get_unix_time_from_datetime_string("1900-01-01T00:00:00")
 	tempo_maximo = Time.get_unix_time_from_system()
 	
-	# Desativa o clique do mouse nos botões para obrigar o uso do personagem
 	btn_antes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn_depois.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
@@ -64,9 +66,17 @@ func acionar_depois():
 	_gerar_palpite()
 
 func _on_area_antes_body_entered(body):
-	if body.name == "Personagem":
+	if body.name == "Personagem" and pode_acionar:
+		pode_acionar = false
 		acionar_antes()
+		# Aguarda 1 segundo antes de liberar o botão novamente
+		await get_tree().create_timer(1.0).timeout
+		pode_acionar = true
 
 func _on_area_depois_body_entered(body):
-	if body.name == "Personagem":
+	if body.name == "Personagem" and pode_acionar:
+		pode_acionar = false
 		acionar_depois()
+		# Aguarda 1 segundo antes de liberar o botão novamente
+		await get_tree().create_timer(1.0).timeout
+		pode_acionar = true
