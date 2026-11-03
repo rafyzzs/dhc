@@ -76,7 +76,7 @@ func _atualizar_interface(resultados: Array):
 		
 		if resultados[regra_maxima_revelada]:
 			nova_label.text = "✔ " + textos_regras[regra_maxima_revelada]
-			nova_label.modulate = Color(0.0, 14.74, 0.001, 1.0)
+			nova_label.modulate = Color(0.0, 0.545, 0.0, 1.0)
 		else:
 			nova_label.text = "✖ " + textos_regras[regra_maxima_revelada]
 			nova_label.modulate = Color(1, 0, 0)

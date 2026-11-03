@@ -24,6 +24,8 @@ shadow_size = 30
 font = ExtResource("4_8xjih")
 font_color = Color(0, 0, 0, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_4k436"]
+
 [node name="Fase1" type="Control" unique_id=1364860191]
 layout_mode = 3
 anchors_preset = 15
@@ -105,6 +107,7 @@ label_settings = SubResource("LabelSettings_pd0me")
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("4_8xjih")
 placeholder_text = "Nome"
 
 [node name="LineEdit" type="LineEdit" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput" unique_id=1872459248]
@@ -112,11 +115,13 @@ custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
+theme_override_fonts/font = ExtResource("4_8xjih")
 placeholder_text = "Senha"
 
 [node name="Button" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput" unique_id=768135608]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
+theme_override_fonts/font = ExtResource("4_8xjih")
 text = "Cadastrar"
 
 [node name="MarginContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario" unique_id=822709797]
@@ -141,6 +146,7 @@ layout_mode = 2
 modulate = Color(1, 0, 0, 1)
 layout_mode = 2
 text = "Deve conter um número"
+label_settings = SubResource("LabelSettings_4k436")
 
 [node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras" unique_id=525803398]
 modulate = Color(1, 0, 0, 1)
