@@ -101,10 +101,10 @@ label_settings = SubResource("LabelSettings_ahknw")
 z_index = 1
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 0
-offset_left = 575.0
-offset_top = 505.0
-offset_right = 999.0
-offset_bottom = 580.0
+offset_left = 558.0
+offset_top = 558.0
+offset_right = 982.0
+offset_bottom = 633.0
 theme_override_colors/font_color = Color(0.62352943, 0.2627451, 0.16470589, 1)
 theme_override_colors/font_focus_color = Color(0.62352943, 0.2627451, 0.16470589, 1)
 theme_override_colors/font_pressed_color = Color(0.62352943, 0.2627451, 0.16470589, 1)
@@ -129,6 +129,23 @@ theme_override_colors/font_placeholder_color = Color(0.62352943, 0.2627451, 0.16
 theme_override_fonts/font = ExtResource("5_v74d8")
 theme_override_styles/normal = SubResource("StyleBoxTexture_mt0xv")
 placeholder_text = "Senha"
+secret = true
+
+[node name="Senha2" type="LineEdit" parent="." unique_id=1980624115]
+z_index = 1
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 0
+offset_left = 534.0
+offset_top = 478.0
+offset_right = 1031.0
+offset_bottom = 533.0
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.62352943, 0.2627451, 0.16470589, 1)
+theme_override_colors/font_placeholder_color = Color(0.62352943, 0.2627451, 0.16470589, 1)
+theme_override_fonts/font = ExtResource("5_v74d8")
+theme_override_styles/normal = SubResource("StyleBoxTexture_mt0xv")
+placeholder_text = "Confirme sua senha"
 secret = true
 
 [node name="Nome" type="LineEdit" parent="." unique_id=431731963]
@@ -208,7 +225,11 @@ layout_mode = 2
 text = "Deve ter um algarismo romano"
 label_settings = SubResource("LabelSettings_uivb8")
 
+[node name="Label8" type="Label" parent="ListaDeRegras" unique_id=184977632]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("5_v74d8")
+
 [node name="WoodenModal" type="Sprite2D" parent="." unique_id=1870456773]
-position = Vector2(925.00006, 444.00003)
+position = Vector2(925, 454.99997)
 scale = Vector2(7.2708335, 3.364865)
 texture = ExtResource("4_my6fg")

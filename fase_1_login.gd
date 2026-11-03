@@ -1,6 +1,7 @@
 extends Control
 
 @onready var input_senha = $Senha
+@onready var input_senha2 = $Senha2
 @onready var container_regras = $ListaDeRegras
 @onready var btn_cadastrar = $Cadastrar
 
@@ -13,14 +14,20 @@ var textos_regras = [
 	"Deve usar o mesmo número duas vezes seguidas",
 	"Deve ter o ano atual",
 	"Deve ter menos que 13 caracteres",
-	"Deve ter um algarismo romano"
+	"Deve ter um algarismo romano",
+	"As senhas devem coincidir"
 ]
 
 var regra_maxima_revelada = 0
 
 func _ready():
 	input_senha.secret = true
-	input_senha.text_changed.connect(_on_line_edit_text_changed)
+	input_senha2.secret = true
+	
+	input_senha2.visible = false
+	
+	input_senha.text_changed.connect(_ao_digitar_senha)
+	input_senha2.text_changed.connect(_ao_digitar_senha)
 	
 	for i in range(container_regras.get_child_count()):
 		var label = container_regras.get_child(i)
@@ -30,8 +37,17 @@ func _ready():
 		
 	btn_cadastrar.pressed.connect(_on_btn_cadastrar_pressed)
 
-func _on_line_edit_text_changed(senha: String):
-	validar_senha(senha)
+func _ao_digitar_senha(_texto_ignorado: String):
+	# 1º: Validamos a senha primeiro. Isso atualiza a interface e faz
+	# a regra_maxima_revelada subir para 7 no momento correto.
+	validar_senha(input_senha.text)
+	
+	# 2º: Verificamos se a 8ª regra (índice 7) já foi revelada.
+	if regra_maxima_revelada >= 7:
+		input_senha2.visible = true
+	else:
+		input_senha2.visible = false
+		input_senha2.text = ""
 
 func validar_senha(senha: String):
 	var tem_numero = _checar_regex(senha, "[0-9]")
@@ -42,10 +58,12 @@ func validar_senha(senha: String):
 	var tem_ano = senha.contains(ano_atual)
 	var tamanho_menor_13 = senha.length() > 0 and senha.length() < 13
 	var tem_romano = _checar_regex(senha, "[IVXLCDM]")
+	
+	var senhas_coincidem = (senha == input_senha2.text) and senha.length() > 0
 
 	var resultados = [
 		tem_numero, tem_minuscula, r_duplo, num_seguido, 
-		tem_ano, tamanho_menor_13, tem_romano
+		tem_ano, tamanho_menor_13, tem_romano, senhas_coincidem
 	]
 
 	_atualizar_interface(resultados)
