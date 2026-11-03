@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://cm0lgbbevveax"
+path="res://.godot/imported/Counting Apples (White).fnt-fcfc69525fade8e1abf650df13b6d6a8.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Counting Apples (White)/Counting Apples (White).fnt"
+dest_files=["res://.godot/imported/Counting Apples (White).fnt-fcfc69525fade8e1abf650df13b6d6a8.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

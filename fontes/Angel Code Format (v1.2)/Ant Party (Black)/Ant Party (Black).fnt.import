@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dfpfqwetstiv1"
+path="res://.godot/imported/Ant Party (Black).fnt-29e7df93a2e2d4c99360bdf632f1db97.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Ant Party (Black)/Ant Party (Black).fnt"
+dest_files=["res://.godot/imported/Ant Party (Black).fnt-29e7df93a2e2d4c99360bdf632f1db97.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

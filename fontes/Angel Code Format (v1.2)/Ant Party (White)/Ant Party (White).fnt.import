@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dxvryljf3gqvd"
+path="res://.godot/imported/Ant Party (White).fnt-2ad57a160c9d4300cebb87a5d7af8c5c.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Ant Party (White)/Ant Party (White).fnt"
+dest_files=["res://.godot/imported/Ant Party (White).fnt-2ad57a160c9d4300cebb87a5d7af8c5c.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

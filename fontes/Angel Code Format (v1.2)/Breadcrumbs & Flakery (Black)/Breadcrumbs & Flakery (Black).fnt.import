@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bvrbiakdjb8wm"
+path="res://.godot/imported/Breadcrumbs & Flakery (Black).fnt-bdbd77ee44e1c40b3e44ca8683c85d1e.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Breadcrumbs & Flakery (Black)/Breadcrumbs & Flakery (Black).fnt"
+dest_files=["res://.godot/imported/Breadcrumbs & Flakery (Black).fnt-bdbd77ee44e1c40b3e44ca8683c85d1e.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

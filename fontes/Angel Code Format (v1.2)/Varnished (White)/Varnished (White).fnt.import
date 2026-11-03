@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://c7v6jc6x4sfky"
+path="res://.godot/imported/Varnished (White).fnt-16a11aba818237448492cac45fe6ded8.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Varnished (White)/Varnished (White).fnt"
+dest_files=["res://.godot/imported/Varnished (White).fnt-16a11aba818237448492cac45fe6ded8.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

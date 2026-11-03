@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://sk3ejj852x52"
+path="res://.godot/imported/Counting Apples (Black).fnt-12fe587335173ef9a39281af837161ca.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Counting Apples (Black)/Counting Apples (Black).fnt"
+dest_files=["res://.godot/imported/Counting Apples (Black).fnt-12fe587335173ef9a39281af837161ca.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

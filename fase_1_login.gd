@@ -1,8 +1,8 @@
 extends Control
 
-@onready var input_senha = $PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput/LineEdit
-@onready var container_regras = $PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/MarginContainer/ScrollContainer/ListaDeRegras
-@onready var btn_cadastrar = $PanelContainer/MarginContainer/VBoxContainer/CorpoFormulario/CamposInput/Button
+@onready var input_senha = $Senha
+@onready var container_regras = $ListaDeRegras
+@onready var btn_cadastrar = $Cadastrar
 
 var senha_aprovada: bool = false
 
@@ -19,6 +19,7 @@ var textos_regras = [
 var regra_maxima_revelada = 0
 
 func _ready():
+	input_senha.secret = true
 	input_senha.text_changed.connect(_on_line_edit_text_changed)
 	
 	for i in range(container_regras.get_child_count()):

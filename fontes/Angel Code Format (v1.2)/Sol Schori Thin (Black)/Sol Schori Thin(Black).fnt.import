@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://dkvccuj74ht5j"
+path="res://.godot/imported/Sol Schori Thin(Black).fnt-a19dda39aace389c353b98a0bb3999c9.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Sol Schori Thin (Black)/Sol Schori Thin(Black).fnt"
+dest_files=["res://.godot/imported/Sol Schori Thin(Black).fnt-a19dda39aace389c353b98a0bb3999c9.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

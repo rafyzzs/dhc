@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://bugit1rc18lih"
+path="res://.godot/imported/Sol Schori (Black).fnt-0b96b9c31c2cedc8c3e8cc538cf48bc3.fontdata"
+
+[deps]
+
+source_file="res://fontes/Angel Code Format (v1.2)/Sol Schori (Black)/Sol Schori (Black).fnt"
+dest_files=["res://.godot/imported/Sol Schori (Black).fnt-0b96b9c31c2cedc8c3e8cc538cf48bc3.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2
