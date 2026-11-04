@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="1_i1nop"]
 [ext_resource type="Script" uid="uid://bit4f3geb77go" path="res://menuPrincipal.gd" id="2_d7n5j"]
 [ext_resource type="PackedScene" uid="uid://bvgn8hb7dodw5" path="res://buttonJogarTelaPrincipal.tscn" id="2_w08w3"]
+[ext_resource type="Texture2D" uid="uid://c3kpd10p01f7v" path="res://artes/Imagem-Tela-Bonita-Simples.png" id="3_yrsm4"]
 [ext_resource type="Texture2D" uid="uid://ca6cykayb4oih" path="res://assets/botaoretro.png" id="5_1odsn"]
 [ext_resource type="Texture2D" uid="uid://4q5pwg7kxbt3" path="res://assets/bola_realista.webp" id="5_80gec"]
 [ext_resource type="Texture2D" uid="uid://dsyhqp21e44cy" path="res://assets/botaoretrohover.png" id="5_gl783"]
@@ -60,13 +61,20 @@ expand = true
 loop = true
 script = ExtResource("2_d7n5j")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1333315629]
+show_behind_parent = true
+layout_mode = 0
+offset_right = 1796.8597
+offset_bottom = 927.0
+texture = ExtResource("3_yrsm4")
+
 [node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1280904647]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = 3.0
-offset_bottom = 3.0
+offset_right = -3.1402588
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -142,7 +150,7 @@ text = "JOGAR         "
 [node name="botaoAgora" parent="." unique_id=1589688107 instance=ExtResource("2_w08w3")]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.50166374
+anchor_left = 0.5016637
 anchor_top = 0.5
 anchor_right = 0.5016637
 anchor_bottom = 0.5
