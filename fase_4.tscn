@@ -1,13 +1,29 @@
 [gd_scene format=3 uid="uid://m7epy3dcvksa"]
 
 [ext_resource type="Script" uid="uid://dxapo7t1kl1cr" path="res://fase_4.gd" id="1_r8388"]
-[ext_resource type="FontFile" uid="uid://8a8g8y17kmul" path="res://stairsnslabs/stairsnslabs.ttf" id="2_6dsjy"]
-[ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="3_1lkm3"]
+[ext_resource type="FontFile" uid="uid://m31tc3y6h8mt" path="res://fontes/Uncial_Antiqua/UncialAntiqua-Regular.ttf" id="2_1lkm3"]
+[ext_resource type="Texture2D" uid="uid://ckoogqv48che6" path="res://artes/Cenarios/d567ef174742507.64a778db60d84.jpeg" id="2_5io7x"]
 [ext_resource type="Texture2D" uid="uid://2iamp3lj6p15" path="res://artes/UI/DarkFantasy2.png" id="4_1lkm3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fa43"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(307, 252, 80, 81)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1lkm3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhrjq"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(307, 339, 80, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s08me"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(307, 252, 80, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io2li"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tumiv"]
 atlas = ExtResource("4_1lkm3")
-region = Rect2(352, 154, 31, 46)
+region = Rect2(399, 160, 38, 36)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_r6it8"]
 atlas = ExtResource("4_1lkm3")
@@ -22,12 +38,19 @@ content_margin_top = 32.0
 content_margin_bottom = 5.0
 texture = SubResource("AtlasTexture_5q333")
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_423pk"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dsjy"]
 atlas = ExtResource("4_1lkm3")
-region = Rect2(340, 53, 182, 37)
+region = Rect2(294, 40, 275, 55)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3od8"]
-texture = SubResource("AtlasTexture_423pk")
+texture = SubResource("AtlasTexture_6dsjy")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lkm3"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(294, 40, 275, 55)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6dsjy"]
+texture = SubResource("AtlasTexture_1lkm3")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lw6g8"]
 atlas = ExtResource("4_1lkm3")
@@ -36,6 +59,31 @@ region = Rect2(16, 336, 256, 88)
 [sub_resource type="AtlasTexture" id="AtlasTexture_jbymy"]
 atlas = ExtResource("4_1lkm3")
 region = Rect2(32, 120, 120, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aixl7"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(399, 160, 38, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr2k5"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(399, 160, 38, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5io7x"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(308, 103, 248, 42)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5io7x"]
+texture = SubResource("AtlasTexture_5io7x")
+texture_margin_left = 200.0
+texture_margin_top = 40.0
+texture_margin_right = 200.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gefyy"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(294, 40, 275, 55)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jbymy"]
+texture = SubResource("AtlasTexture_gefyy")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_7lhsf"]
 atlas = ExtResource("4_1lkm3")
@@ -50,6 +98,17 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r8388")
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1108280882]
+modulate = Color(0.13174233, 0.13174233, 0.13174233, 1)
+self_modulate = Color(0.82947975, 0.8294798, 0.82947975, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5io7x")
+
 [node name="Label" type="Label" parent="." unique_id=1685475417]
 layout_mode = 1
 anchors_preset = 5
@@ -59,7 +118,7 @@ offset_left = -129.5
 offset_right = 129.5
 offset_bottom = 23.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("3_1lkm3")
+theme_override_fonts/font = ExtResource("2_1lkm3")
 theme_override_font_sizes/font_size = 54
 text = "INSIRA SEU NÚMERO DE CELULAR"
 
@@ -73,7 +132,7 @@ offset_top = 213.0
 offset_right = 192.0
 offset_bottom = 276.0
 grow_horizontal = 2
-theme_override_fonts/font = ExtResource("2_6dsjy")
+theme_override_fonts/font = ExtResource("2_1lkm3")
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -85,15 +144,20 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -92.0
-offset_top = 4.0
-offset_right = 107.0
-offset_bottom = 56.0
+offset_left = -135.0
+offset_top = 2.0
+offset_right = 153.0
+offset_bottom = 53.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_fonts/font = ExtResource("3_1lkm3")
-theme_override_font_sizes/font_size = 22
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 35
+theme_override_icons/icon = SubResource("AtlasTexture_8fa43")
+theme_override_styles/normal = SubResource("StyleBoxTexture_1lkm3")
+theme_override_icons/checked = SubResource("AtlasTexture_fhrjq")
+theme_override_icons/unchecked = SubResource("AtlasTexture_s08me")
 text = "Modo Avançado"
+icon = SubResource("AtlasTexture_io2li")
 
 [node name="Slider2" type="HSlider" parent="." unique_id=2032469619]
 layout_mode = 0
@@ -105,6 +169,7 @@ theme_override_icons/grabber = SubResource("AtlasTexture_tumiv")
 theme_override_icons/grabber_highlight = SubResource("AtlasTexture_r6it8")
 theme_override_styles/slider = SubResource("StyleBoxTexture_7lhsf")
 theme_override_styles/grabber_area = SubResource("StyleBoxTexture_h3od8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_6dsjy")
 
 [node name="Confirmar" type="TextureButton" parent="." unique_id=2086555596]
 layout_mode = 0
@@ -139,7 +204,11 @@ texture_normal = SubResource("AtlasTexture_jbymy")
 [node name="SliderPrincipal" type="HSlider" parent="ContainerTelefone" unique_id=155636523]
 layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 1
+size_flags_vertical = 4
+theme_override_icons/grabber = SubResource("AtlasTexture_aixl7")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_nr2k5")
+theme_override_styles/slider = SubResource("StyleBoxTexture_5io7x")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_jbymy")
 
 [node name="BtnMais" type="TextureButton" parent="ContainerTelefone" unique_id=1447326982]
 custom_minimum_size = Vector2(40, 40)
