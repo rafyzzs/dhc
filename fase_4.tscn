@@ -7,6 +7,10 @@
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_tumiv"]
 atlas = ExtResource("4_1lkm3")
+region = Rect2(352, 154, 31, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6it8"]
+atlas = ExtResource("4_1lkm3")
 region = Rect2(313, 154, 30, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5q333"]
@@ -20,12 +24,10 @@ texture = SubResource("AtlasTexture_5q333")
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_423pk"]
 atlas = ExtResource("4_1lkm3")
-region = Rect2(294, 40, 275, 55)
+region = Rect2(340, 53, 182, 37)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3od8"]
 texture = SubResource("AtlasTexture_423pk")
-texture_margin_top = 1.0
-texture_margin_bottom = 150.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lw6g8"]
 atlas = ExtResource("4_1lkm3")
@@ -100,6 +102,7 @@ offset_top = 522.0
 offset_right = 999.0
 offset_bottom = 571.0
 theme_override_icons/grabber = SubResource("AtlasTexture_tumiv")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_r6it8")
 theme_override_styles/slider = SubResource("StyleBoxTexture_7lhsf")
 theme_override_styles/grabber_area = SubResource("StyleBoxTexture_h3od8")
 
