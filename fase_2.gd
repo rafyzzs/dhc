@@ -4,6 +4,7 @@ extends Control
 @onready var label_tentativas = $HBoxContainer/VBoxContainer3/Tentativa
 @onready var btn_antes = $HBoxContainer/Antes
 @onready var btn_depois = $HBoxContainer/Depois
+@onready var btn_yes = $HBoxContainer/VBoxContainer3/Yes2Button
 
 @onready var label_antes_1 = $HBoxContainer/VBoxContainer/LabelAntes1
 @onready var label_antes_2 = $HBoxContainer/VBoxContainer/LabelAntes2
@@ -20,21 +21,31 @@ var historico_antes: Array = []
 var historico_depois: Array = []
 var meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
 
-# Variável que controla se o botão pode ser apertado novamente
 var pode_acionar: bool = true
 
 func _ready():
-	tempo_minimo = Time.get_unix_time_from_datetime_string("1900-01-01T00:00:00")
-	tempo_maximo = Time.get_unix_time_from_system()
-	
 	btn_antes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn_depois.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
+	resetar_fase()
+
+func resetar_fase():
+	# Reseta o intervalo de tempo para 1900 até a data atual
+	tempo_minimo = Time.get_unix_time_from_datetime_string("1900-01-01T00:00:00")
+	tempo_maximo = Time.get_unix_time_from_system()
+	tentativas = 0
+	
+	# Limpa os arrays de histórico
+	historico_antes.clear()
+	historico_depois.clear()
+	
+	# Limpa as labels de texto do histórico
 	label_antes_1.text = ""
 	label_antes_2.text = ""
 	label_depois_1.text = ""
 	label_depois_2.text = ""
 	
+	# Gera o palpite inicial novamente
 	_gerar_palpite()
 
 func _gerar_palpite():
@@ -69,7 +80,6 @@ func _on_area_antes_body_entered(body):
 	if body.name == "Personagem" and pode_acionar:
 		pode_acionar = false
 		acionar_antes()
-		# Aguarda 1 segundo antes de liberar o botão novamente
 		await get_tree().create_timer(1.0).timeout
 		pode_acionar = true
 
@@ -77,6 +87,14 @@ func _on_area_depois_body_entered(body):
 	if body.name == "Personagem" and pode_acionar:
 		pode_acionar = false
 		acionar_depois()
-		# Aguarda 1 segundo antes de liberar o botão novamente
 		await get_tree().create_timer(1.0).timeout
 		pode_acionar = true
+
+func _on_area_yes_body_entered(body):
+	if body.name == "Personagem":
+		get_tree().change_scene_to_file("res://fase_4.tscn")
+
+# Função do botão Restart conectada à Area2D
+func _on_area_restart_body_entered(body: Node2D) -> void:
+	if body.name == "Personagem":
+		resetar_fase()

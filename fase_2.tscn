@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://cenn6aw6ihgbg" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Buttons/ButtonsBuild/Yes2Button.png" id="7_y30lw"]
 [ext_resource type="Script" uid="uid://ryafgga1fbi8" path="res://personagem.gd" id="8_bsee3"]
 [ext_resource type="Texture2D" uid="uid://cwv380vert404" path="res://assets/164-1648710_8-bit-mario-by-pokedude911-super-mario-bros.png" id="8_cjr2x"]
+[ext_resource type="Texture2D" uid="uid://cpiltj630t42v" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Icons/IconsOutline_16px/Icon12.png" id="10_bsee3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxik6"]
 texture = ExtResource("4_2am8a")
@@ -28,6 +29,9 @@ font_size = 140
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpy5x"]
+size = Vector2(44.32927, 23.050362)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xe686"]
 texture = ExtResource("5_cjr2x")
 
@@ -43,11 +47,10 @@ size = Vector2(335, 51)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lw6g8"]
 size = Vector2(344.5, 53)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oe5rx"]
-size = Vector2(67, 72)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gh3xb"]
 size = Vector2(96, 136)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ahknw"]
 
 [node name="Control" type="Control" unique_id=1771902197]
 layout_mode = 3
@@ -187,9 +190,16 @@ text = "TENTATIVA"
 horizontal_alignment = 1
 
 [node name="Yes2Button" type="Sprite2D" parent="HBoxContainer/VBoxContainer3" unique_id=63889574]
-position = Vector2(1206.5, 458)
+position = Vector2(1141.5, 453)
 scale = Vector2(4.4891315, 3.861111)
 texture = ExtResource("7_y30lw")
+
+[node name="AreaYes" type="Area2D" parent="HBoxContainer/VBoxContainer3/Yes2Button" unique_id=166667115]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HBoxContainer/VBoxContainer3/Yes2Button/AreaYes" unique_id=1972964727]
+z_index = 2
+position = Vector2(2.0048542, -1.553962)
+shape = SubResource("RectangleShape2D_bpy5x")
 
 [node name="Depois" type="Button" parent="HBoxContainer" unique_id=671839419]
 layout_mode = 2
@@ -227,14 +237,6 @@ text = "Data2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BotaoYes" type="Button" parent="." unique_id=1551025970]
-visible = false
-layout_mode = 0
-offset_left = 1608.0
-offset_top = 740.0
-offset_right = 1805.0
-offset_bottom = 833.0
-
 [node name="Chao" type="StaticBody2D" parent="." unique_id=54532234]
 position = Vector2(-2, 2)
 
@@ -249,10 +251,6 @@ shape = SubResource("RectangleShape2D_gnq5l")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="Chao" unique_id=1249143281]
 position = Vector2(1310.75, 661.5)
 shape = SubResource("RectangleShape2D_lw6g8")
-
-[node name="CollisionShape2D4" type="CollisionShape2D" parent="Chao" unique_id=377620030]
-position = Vector2(1704.5, 595)
-shape = SubResource("RectangleShape2D_oe5rx")
 
 [node name="CapturaDeTela20261103171818" type="Sprite2D" parent="." unique_id=915446409]
 position = Vector2(735, 704)
@@ -276,5 +274,17 @@ texture = ExtResource("8_cjr2x")
 position = Vector2(82, 818)
 shape = SubResource("RectangleShape2D_gh3xb")
 
+[node name="Restart" type="Sprite2D" parent="." unique_id=271888558]
+position = Vector2(87, 674)
+scale = Vector2(4.4891315, 3.861111)
+texture = ExtResource("10_bsee3")
+
+[node name="AreaRestart" type="Area2D" parent="Restart" unique_id=913114937]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Restart/AreaRestart" unique_id=1133692447]
+shape = SubResource("CircleShape2D_ahknw")
+
 [connection signal="body_entered" from="HBoxContainer/Antes/AreaAntes" to="." method="_on_area_antes_body_entered"]
+[connection signal="body_entered" from="HBoxContainer/VBoxContainer3/Yes2Button/AreaYes" to="." method="_on_area_yes_body_entered"]
 [connection signal="body_entered" from="HBoxContainer/Depois/AreaDepois" to="." method="_on_area_depois_body_entered"]
+[connection signal="body_entered" from="Restart/AreaRestart" to="." method="_on_area_restart_body_entered"]
