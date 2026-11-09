@@ -1,0 +1,124 @@
+extends Control
+
+@onready var label_telefone = $LabelTelefone
+@onready var check_advanced = $ModoAvancado
+@onready var slider_angulo = $Slider2
+@onready var btn_submit = $Confirmar
+
+# O Container inteiro agora é o protagonista das transformações
+@onready var container_telefone = $ContainerTelefone
+@onready var btn_menos = $ContainerTelefone/BtnMenos
+@onready var slider_principal = $ContainerTelefone/SliderPrincipal
+@onready var btn_mais = $ContainerTelefone/BtnMais
+
+var segurando_menos: bool = false
+var segurando_mais: bool = false
+var tempo_segurando: float = 0.0
+
+var ddds_validos = [
+	11, 12, 13, 14, 15, 16, 17, 18, 19,
+	21, 22, 24, 27, 28,
+	31, 32, 33, 34, 35, 37, 38,
+	41, 42, 43, 44, 45, 46,
+	47, 48, 49,
+	51, 53, 54, 55,
+	61, 62, 64, 63,
+	65, 66, 67, 68, 69,
+	71, 73, 74, 75, 77, 79,
+	81, 82, 83, 84, 85, 86, 87, 88, 89,
+	91, 92, 93, 94, 95, 96, 97, 98, 99
+]
+
+var total_ddds: int
+var max_combinacoes: int
+var posicao_inicial_container: Vector2
+
+func _ready():
+	total_ddds = ddds_validos.size()
+	max_combinacoes = total_ddds * 100_000_000
+
+	slider_principal.min_value = 0
+	slider_principal.max_value = max_combinacoes - 1
+	slider_principal.step = 1
+	slider_principal.value_changed.connect(_on_slider_principal_changed)
+	
+	# Salva a posição original para quando desativar o Advanced Mode
+	posicao_inicial_container = container_telefone.position
+	container_telefone.pivot_offset = container_telefone.size / 2.0
+
+	slider_angulo.min_value = -90
+	slider_angulo.max_value = 90
+	slider_angulo.value = 0
+	slider_angulo.step = 1
+	slider_angulo.value_changed.connect(_on_slider_angulo_changed)
+
+	check_advanced.toggled.connect(_on_advanced_toggled)
+	
+	btn_menos.button_down.connect(_on_btn_menos_down)
+	btn_menos.button_up.connect(_on_btn_up)
+	btn_mais.button_down.connect(_on_btn_mais_down)
+	btn_mais.button_up.connect(_on_btn_up)
+	
+	atualizar_texto_telefone(0)
+
+func _process(delta):
+	if segurando_mais or segurando_menos:
+		tempo_segurando += delta
+		
+		if tempo_segurando > 0.3:
+			var velocidade = 15.0 + pow(tempo_segurando * 5.0, 3) 
+			var incremento = max(1, int(velocidade * delta))
+			
+			if segurando_mais:
+				slider_principal.value += incremento
+			elif segurando_menos:
+				slider_principal.value -= incremento
+
+func _on_btn_menos_down():
+	segurando_menos = true
+	tempo_segurando = 0.0
+	slider_principal.value -= 1 
+
+func _on_btn_mais_down():
+	segurando_mais = true
+	tempo_segurando = 0.0
+	slider_principal.value += 1 
+
+func _on_btn_up():
+	segurando_menos = false
+	segurando_mais = false
+
+func _on_slider_principal_changed(valor: float):
+	atualizar_texto_telefone(int(valor))
+
+func atualizar_texto_telefone(valor_absoluto: int):
+	var ddd_index = valor_absoluto / 100_000_000
+	var numero_final = valor_absoluto % 100_000_000
+
+	if ddd_index >= total_ddds:
+		ddd_index = total_ddds - 1
+		numero_final = 99_999_999
+
+	var ddd = ddds_validos[ddd_index]
+	var primeira_parte = numero_final / 10000
+	var segunda_parte = numero_final % 10000
+
+	label_telefone.text = "Celular: (%02d) 9%04d-%04d" % [ddd, primeira_parte, segunda_parte]
+
+func _on_advanced_toggled(ativado: bool):
+	if ativado:
+		var largura_tela = get_viewport_rect().size.x
+		# Redimensiona o container (a barra no meio vai esticar automaticamente por causa do Expand)
+		container_telefone.size.x = largura_tela - 40.0
+		container_telefone.position.x = 20.0
+	else:
+		# Volta pro tamanho pequeno padrão
+		container_telefone.size.x = 400.0
+		container_telefone.position = posicao_inicial_container
+		
+	# Atualiza o pivô do container para que a rotação continue girando a partir do centro correto
+	container_telefone.pivot_offset = container_telefone.size / 2.0
+
+func _on_slider_angulo_changed(valor: float):
+	# Rotaciona todo o HBoxContainer, levando os botões junto com a barra
+	container_telefone.rotation_degrees = valor
