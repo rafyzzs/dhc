@@ -1,0 +1,39 @@
+extends "res://personagem.gd"
+## Movimento próprio da fase isolada; não altera o Mario da data de nascimento.
+
+var bloqueado := false
+var invulneravel := 0.0
+var sprite: Sprite2D
+
+func _ready() -> void:
+	sprite = Sprite2D.new()
+	sprite.texture = preload("res://assets/164-1648710_8-bit-mario-by-pokedude911-super-mario-bros.png")
+	sprite.scale = Vector2(48.0, 64.0) / sprite.texture.get_size()
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	add_child(sprite)
+	var colisao := CollisionShape2D.new()
+	var forma := RectangleShape2D.new()
+	forma.size = Vector2(36, 62)
+	colisao.shape = forma
+	add_child(colisao)
+
+func _physics_process(delta: float) -> void:
+	invulneravel = maxf(0.0, invulneravel - delta)
+	sprite.modulate.a = 0.45 if invulneravel > 0.0 and int(invulneravel * 12) % 2 == 0 else 1.0
+	if bloqueado:
+		velocity = Vector2.ZERO
+		return
+	var direcao := Input.get_axis("ui_left", "ui_right")
+	if Input.is_physical_key_pressed(KEY_A):
+		direcao = -1.0
+	if Input.is_physical_key_pressed(KEY_D):
+		direcao = 1.0
+	velocity.x = direcao * SPEED
+	if direcao != 0.0:
+		sprite.flip_h = direcao < 0.0
+	if not is_on_floor():
+		velocity.y += 1700.0 * delta
+	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		velocity.y = -680.0
+	move_and_slide()
+	position.x = clampf(position.x, 55.0, 1385.0)
