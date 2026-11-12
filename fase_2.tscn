@@ -8,8 +8,10 @@
 [ext_resource type="Texture2D" uid="uid://cfcfe7dnao3by" path="res://assets/Captura de tela 2026-11-03 171818.png" id="7_2am8a"]
 [ext_resource type="Texture2D" uid="uid://cenn6aw6ihgbg" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Buttons/ButtonsBuild/Yes2Button.png" id="7_y30lw"]
 [ext_resource type="Script" uid="uid://ryafgga1fbi8" path="res://personagem.gd" id="8_bsee3"]
-[ext_resource type="Texture2D" uid="uid://cwv380vert404" path="res://assets/164-1648710_8-bit-mario-by-pokedude911-super-mario-bros.png" id="8_cjr2x"]
+[ext_resource type="Texture2D" uid="uid://ce6toba8hyp8u" path="res://assets/Small.png" id="9_bsee3"]
 [ext_resource type="Texture2D" uid="uid://cpiltj630t42v" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Icons/IconsOutline_16px/Icon12.png" id="10_bsee3"]
+[ext_resource type="Script" uid="uid://5yromjq56peh" path="res://character_body_2d.gd" id="11_ch500"]
+[ext_resource type="Texture2D" uid="uid://dw621h5miapvb" path="res://assets/enemies.png" id="12_se2tv"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxik6"]
 texture = ExtResource("4_2am8a")
@@ -39,18 +41,123 @@ texture = ExtResource("5_cjr2x")
 size = Vector2(175, 224)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahknw"]
-size = Vector2(1913, 136)
+size = Vector2(1913, 153)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gnq5l"]
-size = Vector2(335, 51)
+size = Vector2(339, 70.25)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lw6g8"]
-size = Vector2(344.5, 53)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1lkm3"]
+size = Vector2(48.3125, 1065)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gh3xb"]
-size = Vector2(96, 136)
+size = Vector2(75, 111)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y30lw"]
+atlas = ExtResource("9_bsee3")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ch500"]
+atlas = ExtResource("9_bsee3")
+region = Rect2(192, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se2tv"]
+atlas = ExtResource("9_bsee3")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqp75"]
+atlas = ExtResource("9_bsee3")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odyx2"]
+atlas = ExtResource("9_bsee3")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ahknw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y30lw")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ch500")
+}],
+"loop": 1,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_se2tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oqp75")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odyx2")
+}],
+"loop": 1,
+"name": &"run",
+"speed": 12.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ahknw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oe5rx"]
+size = Vector2(62, 69)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8e7y0"]
+atlas = ExtResource("12_se2tv")
+region = Rect2(0, 0, 27, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wtq6f"]
+atlas = ExtResource("12_se2tv")
+region = Rect2(54, 0, 27, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e0bm7"]
+atlas = ExtResource("12_se2tv")
+region = Rect2(0, 0, 27, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e2srl"]
+atlas = ExtResource("12_se2tv")
+region = Rect2(27, 0, 27, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gnq5l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8e7y0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wtq6f")
+}],
+"loop": 1,
+"name": &"stomped",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e0bm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e2srl")
+}],
+"loop": 1,
+"name": &"walking",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hffhq"]
+size = Vector2(77, 18.5)
 
 [node name="Control" type="Control" unique_id=1771902197]
 layout_mode = 3
@@ -70,9 +177,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -60.0
+offset_left = -59.0
 offset_top = -90.0
-offset_right = 60.0
+offset_right = 61.0
 offset_bottom = 90.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -85,6 +192,23 @@ offset_top = 258.0
 offset_right = 1746.0
 offset_bottom = 358.0
 color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+
+[node name="ColorRect4" type="ColorRect" parent="." unique_id=1396679017]
+layout_mode = 0
+offset_left = 1484.0
+offset_top = 258.0
+offset_right = 1746.0
+offset_bottom = 358.0
+color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+
+[node name="ColorRect5" type="ColorRect" parent="." unique_id=1916610480]
+layout_mode = 0
+anchor_left = 0.7822222
+anchor_top = 0.8411111
+anchor_right = 0.8361111
+anchor_bottom = 0.94
+color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=433952727]
 layout_mode = 0
@@ -109,9 +233,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -780.5
+offset_left = -725.0
 offset_top = -117.0
-offset_right = 780.5
+offset_right = 836.0
 offset_bottom = 117.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -154,9 +278,11 @@ position = Vector2(72.125, 117)
 shape = SubResource("RectangleShape2D_2jx8q")
 
 [node name="VBoxContainer3" type="VBoxContainer" parent="HBoxContainer" unique_id=795283947]
+custom_minimum_size = Vector2(600, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+alignment = 1
 
 [node name="Aniversario" type="Label" parent="HBoxContainer/VBoxContainer3" unique_id=1637608659]
 layout_mode = 2
@@ -166,6 +292,7 @@ theme_override_constants/outline_size = 12
 theme_override_constants/shadow_outline_size = 0
 text = "Esse é seu aniversário?"
 label_settings = SubResource("LabelSettings_gnq5l")
+horizontal_alignment = 1
 
 [node name="Data" type="Label" parent="HBoxContainer/VBoxContainer3" unique_id=482995558]
 layout_mode = 2
@@ -241,50 +368,73 @@ vertical_alignment = 1
 position = Vector2(-2, 2)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Chao" unique_id=1287083207]
-position = Vector2(897, 954)
+position = Vector2(897, 945.5)
 shape = SubResource("RectangleShape2D_ahknw")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Chao" unique_id=2072920435]
-position = Vector2(739, 707)
+position = Vector2(881, 687)
 shape = SubResource("RectangleShape2D_gnq5l")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="Chao" unique_id=1249143281]
-position = Vector2(1310.75, 661.5)
-shape = SubResource("RectangleShape2D_lw6g8")
+[node name="Parede" type="CollisionShape2D" parent="Chao" unique_id=2039468690]
+position = Vector2(10.6875, 442)
+shape = SubResource("RectangleShape2D_1lkm3")
+
+[node name="Parede2" type="CollisionShape2D" parent="Chao" unique_id=1661091521]
+position = Vector2(1786.1563, 416.5)
+shape = SubResource("RectangleShape2D_1lkm3")
 
 [node name="CapturaDeTela20261103171818" type="Sprite2D" parent="." unique_id=915446409]
-position = Vector2(735, 704)
-scale = Vector2(2.318493, 2.5192306)
-texture = ExtResource("7_2am8a")
-
-[node name="CapturaDeTela20261103171819" type="Sprite2D" parent="." unique_id=89865796]
-position = Vector2(1306, 665)
+position = Vector2(882, 687)
 scale = Vector2(2.318493, 2.5192306)
 texture = ExtResource("7_2am8a")
 
 [node name="Personagem" type="CharacterBody2D" parent="." unique_id=2076239444]
 script = ExtResource("8_bsee3")
 
-[node name="Sprite2D" type="Sprite2D" parent="Personagem" unique_id=1412209792]
-position = Vector2(84.00001, 821)
-scale = Vector2(0.3363787, 0.34975055)
-texture = ExtResource("8_cjr2x")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Personagem" unique_id=2013677249]
-position = Vector2(82, 818)
+position = Vector2(90.5, 781.5)
 shape = SubResource("RectangleShape2D_gh3xb")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Personagem" unique_id=31534254]
+position = Vector2(93.00001, 723.00006)
+scale = Vector2(5.7187505, 7.343749)
+sprite_frames = SubResource("SpriteFrames_ahknw")
+animation = &"idle"
+
 [node name="Restart" type="Sprite2D" parent="." unique_id=271888558]
-position = Vector2(87, 674)
+position = Vector2(87.00001, 595)
 scale = Vector2(4.4891315, 3.861111)
 texture = ExtResource("10_bsee3")
 
 [node name="AreaRestart" type="Area2D" parent="Restart" unique_id=913114937]
+position = Vector2(0, -9.323742)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Restart/AreaRestart" unique_id=1133692447]
+position = Vector2(-1.66893e-06, 9.582735)
 shape = SubResource("CircleShape2D_ahknw")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=366979877]
+script = ExtResource("11_ch500")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=709391754]
+position = Vector2(1433, 799)
+shape = SubResource("RectangleShape2D_oe5rx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" unique_id=564246541]
+position = Vector2(1456.9999, 827.625)
+scale = Vector2(3.8148143, 3.9140644)
+sprite_frames = SubResource("SpriteFrames_gnq5l")
+animation = &"walking"
+frame_progress = 0.20875499
+
+[node name="AreaPiso" type="Area2D" parent="CharacterBody2D" unique_id=931767621]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/AreaPiso" unique_id=163807869]
+position = Vector2(1428, 751)
+shape = SubResource("RectangleShape2D_hffhq")
 
 [connection signal="body_entered" from="HBoxContainer/Antes/AreaAntes" to="." method="_on_area_antes_body_entered"]
 [connection signal="body_entered" from="HBoxContainer/VBoxContainer3/Yes2Button/AreaYes" to="." method="_on_area_yes_body_entered"]
 [connection signal="body_entered" from="HBoxContainer/Depois/AreaDepois" to="." method="_on_area_depois_body_entered"]
 [connection signal="body_entered" from="Restart/AreaRestart" to="." method="_on_area_restart_body_entered"]
+[connection signal="body_entered" from="CharacterBody2D/AreaPiso" to="CharacterBody2D" method="_on_area_piso_body_entered"]
