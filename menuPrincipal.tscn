@@ -1,38 +1,17 @@
 [gd_scene format=3 uid="uid://bvxebi1eqsjmw"]
 
-[ext_resource type="VideoStream" uid="uid://cpcaqafr81grx" path="res://artes/Animação-Tela-Inicial-Bonita-Simples.ogv" id="1_80gec"]
-[ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="1_i1nop"]
 [ext_resource type="Script" uid="uid://bit4f3geb77go" path="res://menuPrincipal.gd" id="2_d7n5j"]
 [ext_resource type="PackedScene" uid="uid://bvgn8hb7dodw5" path="res://buttonJogarTelaPrincipal.tscn" id="2_w08w3"]
-[ext_resource type="Texture2D" uid="uid://c3kpd10p01f7v" path="res://artes/Imagem-Tela-Bonita-Simples.png" id="3_yrsm4"]
+[ext_resource type="Texture2D" uid="uid://1d0fustat2v2" path="res://artes/Tela 2.png" id="3_gl783"]
 [ext_resource type="Texture2D" uid="uid://ca6cykayb4oih" path="res://assets/botaoretro.png" id="5_1odsn"]
 [ext_resource type="Texture2D" uid="uid://4q5pwg7kxbt3" path="res://assets/bola_realista.webp" id="5_80gec"]
 [ext_resource type="Texture2D" uid="uid://dsyhqp21e44cy" path="res://assets/botaoretrohover.png" id="5_gl783"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_wb11u"]
-font = ExtResource("1_i1nop")
-font_size = 67
-font_color = Color(0.3882353, 0.98039216, 0.99607843, 1)
-outline_size = 8
-outline_color = Color(0, 0, 0, 1)
-shadow_size = 17
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wb11u"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_gt5o1"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ka2m3"]
-
-[sub_resource type="Theme" id="Theme_wb11u"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sxrvp"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6k2p"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57co3"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_300bw"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yrsm4"]
 texture = ExtResource("5_1odsn")
@@ -45,6 +24,12 @@ texture = ExtResource("5_gl783")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gl783"]
 texture = ExtResource("5_gl783")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_j6k2p"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57co3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_300bw"]
+
 [node name="Control" type="VideoStreamPlayer" unique_id=1884649183]
 custom_minimum_size = Vector2(960, 540)
 anchors_preset = 15
@@ -53,118 +38,105 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.0017476, 1)
-size_flags_horizontal = 4
-size_flags_vertical = 4
-stream = ExtResource("1_80gec")
 autoplay = true
 expand = true
 loop = true
 script = ExtResource("2_d7n5j")
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1333315629]
-show_behind_parent = true
-layout_mode = 0
-offset_right = 1796.8597
-offset_bottom = 927.0
-texture = ExtResource("3_yrsm4")
-
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1280904647]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=324069440]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 3.0
-offset_right = -3.1402588
+offset_left = 0.9982557
+offset_top = -17.0
+offset_right = 1200.9983
+offset_bottom = 838.6841
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.5998861, 0.5331255)
+texture = ExtResource("3_gl783")
 
-[node name="título" type="Label" parent="VideoStreamPlayer" unique_id=2035431492]
+[node name="botao nivel 1" parent="TextureRect" unique_id=395566915 instance=ExtResource("2_w08w3")]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 518.09454
-offset_top = 196.0
-offset_right = -514.9055
-offset_bottom = -597.0
+offset_left = 1790.5447
+offset_top = 112.543846
+offset_right = -580.83765
+offset_bottom = -1387.7533
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.1184481, 1.9193249)
-text = "DESINTERAÇÃO-HUMANO 
-       COMPUTADOR"
-label_settings = SubResource("LabelSettings_wb11u")
-
-[node name="botao nivel 1" parent="VideoStreamPlayer" unique_id=395566915 instance=ExtResource("2_w08w3")]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 1125.0339
-offset_top = 137.0
-offset_right = -508.96606
-offset_bottom = -729.0
-grow_horizontal = 2
-grow_vertical = 2
+scale = Vector2(0.6194478, 0.99034435)
 size_flags_horizontal = 4
 size_flags_vertical = 4
-theme_override_font_sizes/font_size = 34
+theme_override_font_sizes/font_size = 80
 theme_override_styles/normal = SubResource("StyleBoxEmpty_wb11u")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_gt5o1")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_ka2m3")
 text = "nível 1"
 
-[node name="PanelContainer" type="PanelContainer" parent="VideoStreamPlayer" unique_id=1597403298]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -118.47064
-offset_top = 7.0
-offset_right = 209.5293
-offset_bottom = 219.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.050833, 1.1417503)
-theme = SubResource("Theme_wb11u")
-theme_override_styles/panel = SubResource("StyleBoxFlat_sxrvp")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="VideoStreamPlayer/PanelContainer" unique_id=1925493404]
-layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 4
-theme_override_constants/separation = 25
-
-[node name="botao jogar" parent="VideoStreamPlayer/PanelContainer/VBoxContainer" unique_id=144916811 instance=ExtResource("2_w08w3")]
-layout_mode = 2
+[node name="botao jogar" parent="TextureRect" unique_id=144916811 instance=ExtResource("2_w08w3")]
+layout_mode = 0
+offset_left = 1354.5568
+offset_top = 868.4634
+offset_right = 1514.5568
+offset_bottom = 914.4634
+scale = Vector2(1.2212454, 1.9012692)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="botao jogar agora" parent="VideoStreamPlayer/PanelContainer/VBoxContainer" unique_id=1879928583 instance=ExtResource("2_w08w3")]
-layout_mode = 2
+[node name="botao jogar agora" parent="TextureRect" unique_id=1879928583 instance=ExtResource("2_w08w3")]
+layout_mode = 0
+offset_left = 1254.7123
+offset_top = 971.6286
+offset_right = 1576.7123
+offset_bottom = 1017.62866
+scale = Vector2(1.2605598, 1.9201022)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "JOGAR         "
 
-[node name="botaoAgora" parent="." unique_id=1589688107 instance=ExtResource("2_w08w3")]
+[node name="botao sair" type="Button" parent="TextureRect" unique_id=864585125]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5016637
-anchor_top = 0.5
-anchor_right = 0.5016637
-anchor_bottom = 0.5
-offset_left = 49.341064
-offset_top = 143.0
-offset_right = 214.34106
-offset_bottom = 194.0
+anchor_left = 0.002773519
+anchor_top = 0.012820523
+anchor_right = 0.002773519
+anchor_bottom = 0.012820523
+offset_left = 1790.5447
+offset_top = 1382.4137
+offset_right = 4065.5447
+offset_bottom = 3657.4136
+scale = Vector2(0.07559154, 0.07764155)
+theme_override_styles/normal = SubResource("StyleBoxTexture_yrsm4")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_yrsm4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1odsn")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_gl783")
+
+[node name="bolaRealista" type="Sprite2D" parent="TextureRect" unique_id=1101154946]
+position = Vector2(1697.3563, 1224.8522)
+rotation = 3.1415925
+scale = Vector2(0.1028985, -0.09899461)
+texture = ExtResource("5_80gec")
+
+[node name="botaoAgora" parent="TextureRect" unique_id=1589688107 instance=ExtResource("2_w08w3")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1456.0656
+offset_top = 967.8773
+offset_right = -1033.9344
+offset_bottom = -633.8069
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(1.0040445, 1.0019436)
+scale = Vector2(0.40287307, 0.5981018)
 size_flags_horizontal = 4
 size_flags_vertical = 8
+localize_numeral_system = false
 focus_mode = 0
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
@@ -173,35 +145,17 @@ theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 55
+theme_override_font_sizes/font_size = 159
 theme_override_styles/normal = SubResource("StyleBoxEmpty_j6k2p")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_57co3")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_300bw")
 text = "agora"
 
-[node name="botao sair" type="Button" parent="." unique_id=864585125]
-layout_mode = 0
-offset_left = 1431.4984
-offset_top = 799.0
-offset_right = 3706.4985
-offset_bottom = 3074.0
-scale = Vector2(0.0540773, 0.043548755)
-theme_override_styles/normal = SubResource("StyleBoxTexture_yrsm4")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_yrsm4")
-theme_override_styles/hover = SubResource("StyleBoxTexture_1odsn")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_gl783")
+[connection signal="pressed" from="TextureRect/botao nivel 1" to="." method="_on_botao_nivel_1_pressed"]
+[connection signal="pressed" from="TextureRect/botao jogar" to="." method="_on_botao_jogar_pressed"]
+[connection signal="pressed" from="TextureRect/botao jogar agora" to="." method="_on_botao_jogar_agora_pressed"]
+[connection signal="pressed" from="TextureRect/botao sair" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="TextureRect/botaoAgora" to="." method="_on_botao_jogar_agora_pressed"]
+[connection signal="pressed" from="TextureRect/botaoAgora" to="." method="_on_botao_agora_pressed"]
 
-[node name="bolaRealista" type="Sprite2D" parent="." unique_id=1101154946]
-position = Vector2(1661.0973, 821.00006)
-rotation = -3.1415927
-scale = Vector2(0.10138243, -0.08336878)
-texture = ExtResource("5_80gec")
-
-[connection signal="pressed" from="VideoStreamPlayer/botao nivel 1" to="." method="_on_botao_nivel_1_pressed"]
-[connection signal="pressed" from="VideoStreamPlayer/PanelContainer/VBoxContainer/botao jogar" to="." method="_on_botao_jogar_pressed"]
-[connection signal="pressed" from="VideoStreamPlayer/PanelContainer/VBoxContainer/botao jogar agora" to="." method="_on_botao_jogar_agora_pressed"]
-[connection signal="pressed" from="botaoAgora" to="." method="_on_botao_jogar_agora_pressed"]
-[connection signal="pressed" from="botaoAgora" to="." method="_on_botao_agora_pressed"]
-[connection signal="pressed" from="botao sair" to="." method="_on_button_pressed"]
-
-[editable path="botaoAgora"]
+[editable path="TextureRect/botaoAgora"]

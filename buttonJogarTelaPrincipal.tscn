@@ -6,7 +6,7 @@
 bg_color = Color(1, 1, 1, 1)
 border_width_left = 5
 border_width_right = 5
-border_color = Color(0.3882353, 0.98039216, 0.99607843, 1)
+border_color = Color(0.48166978, 0.27030787, 1.92523e-07, 1)
 corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
@@ -35,6 +35,7 @@ offset_left = 406.0
 offset_top = 213.0
 offset_right = 566.0
 offset_bottom = 259.0
+scale = Vector2(1.1824272, 1.7347921)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_fu86m")
 theme_override_font_sizes/font_size = 50

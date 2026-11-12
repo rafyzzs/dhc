@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cubdtq5d87x3x"
-path="res://.godot/imported/cadastrotela1.jpg-066d2cb50670129070971624858bc334.ctex"
+uid="uid://1d0fustat2v2"
+path="res://.godot/imported/Tela 2.png-0e1b0c6b31f460e642fd00cf7cf7f59b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://artes/cadastrotela1.jpg"
-dest_files=["res://.godot/imported/cadastrotela1.jpg-066d2cb50670129070971624858bc334.ctex"]
+source_file="res://artes/Tela 2.png"
+dest_files=["res://.godot/imported/Tela 2.png-0e1b0c6b31f460e642fd00cf7cf7f59b.ctex"]
 
 [params]
 
