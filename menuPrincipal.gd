@@ -7,7 +7,7 @@ extends VideoStreamPlayer
 @onready var posicaoInicialBotao = botao.position.x
 
 func _on_botao_nivel_1_pressed() -> void:
-	get_tree().change_scene_to_file("res://fase_1_login.tscn")
+	get_tree().change_scene_to_file("res://transições/transicao_intro_nivel_1.tscn")
 
 func _on_botao_jogar_pressed() -> void:
 	var tween = create_tween()

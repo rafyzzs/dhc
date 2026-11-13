@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bit4f3geb77go" path="res://menuPrincipal.gd" id="2_d7n5j"]
 [ext_resource type="PackedScene" uid="uid://bvgn8hb7dodw5" path="res://buttonJogarTelaPrincipal.tscn" id="2_w08w3"]
-[ext_resource type="Texture2D" uid="uid://1d0fustat2v2" path="res://artes/Tela 2.png" id="3_gl783"]
+[ext_resource type="Texture2D" uid="uid://1d0fustat2v2" path="res://artes/Tela Inicial/Tela 2.png" id="3_gl783"]
 [ext_resource type="Texture2D" uid="uid://ca6cykayb4oih" path="res://assets/botaoretro.png" id="5_1odsn"]
 [ext_resource type="Texture2D" uid="uid://4q5pwg7kxbt3" path="res://assets/bola_realista.webp" id="5_80gec"]
 [ext_resource type="Texture2D" uid="uid://dsyhqp21e44cy" path="res://assets/botaoretrohover.png" id="5_gl783"]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwu8kvuqbfn03"
-path="res://.godot/imported/Foto Final - Tela Inicial.jpeg-dcc840c94ab8ef99fbab2e545ca16e70.ctex"
+uid="uid://1d0fustat2v2"
+path="res://.godot/imported/Tela 2.png-e121aca783e8df5cacc6ea2bd5b1bed3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://artes/Foto Final - Tela Inicial.jpeg"
-dest_files=["res://.godot/imported/Foto Final - Tela Inicial.jpeg-dcc840c94ab8ef99fbab2e545ca16e70.ctex"]
+source_file="res://artes/Tela Inicial/Tela 2.png"
+dest_files=["res://.godot/imported/Tela 2.png-e121aca783e8df5cacc6ea2bd5b1bed3.ctex"]
 
 [params]
 
