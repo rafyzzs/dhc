@@ -141,7 +141,7 @@ func aumentar_volume() -> void:
 	etapa_atual += 1
 	mostrar_equacao()
 
-	if volume_atual >= 100:
+	if volume_atual >= 30:
 		liberar_flor()
 
 	reproduzir_instrucao()
@@ -168,8 +168,8 @@ func liberar_flor() -> void:
 	print("Flor desbloqueada! Clique para avançar.")
 		
 func _on_flower_button_pressed() -> void:
-	if volume_atual >= 100:
-		GameManager.advance_level()
+	if volume_atual >= 30:
+		get_tree().change_scene_to_file("res://fase_4.tscn")
 
 
 func reproduzir_instrucao() -> void:

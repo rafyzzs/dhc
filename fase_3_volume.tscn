@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bwu8fj3ic7off" path="res://fase_3_volume.gd" id="1_d87gn"]
 [ext_resource type="Texture2D" uid="uid://cewe0hyuh4sno" path="res://assets/fundo_fase_3.png" id="2_hou47"]
-[ext_resource type="Texture2D" uid="uid://yfgwvc44t3wu" path="res://assets/flor.png" id="2_q0fkl"]
+[ext_resource type="Texture2D" uid="uid://dyftqi3w88bhg" path="res://assets/flor.png" id="2_q0fkl"]
 [ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="3_1ar3u"]
 [ext_resource type="FontFile" uid="uid://8a8g8y17kmul" path="res://stairsnslabs/stairsnslabs.ttf" id="5_pxyct"]
 
@@ -133,8 +133,8 @@ offset_left = 7.0
 offset_top = 6.0
 offset_right = 1107.0
 offset_bottom = 106.0
-theme_override_fonts/font = ExtResource("5_pxyct")
-theme_override_font_sizes/font_size = 20
+theme_override_fonts/font = ExtResource("3_1ar3u")
+theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

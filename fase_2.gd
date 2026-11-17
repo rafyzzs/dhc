@@ -92,7 +92,7 @@ func _on_area_depois_body_entered(body):
 
 func _on_area_yes_body_entered(body):
 	if body.name == "Personagem":
-		get_tree().change_scene_to_file("res://fase_4.tscn")
+		get_tree().change_scene_to_file("res://fase_3_volume.tscn")
 
 # Função do botão Restart conectada à Area2D
 func _on_area_restart_body_entered(body: Node2D) -> void:

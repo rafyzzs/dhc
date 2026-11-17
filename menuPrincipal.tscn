@@ -38,6 +38,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.0017476, 1)
+size_flags_horizontal = 3
+size_flags_vertical = 3
 autoplay = true
 expand = true
 loop = true
@@ -48,13 +50,11 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 0.9982557
-offset_top = -17.0
-offset_right = 1200.9983
-offset_bottom = 838.6841
+offset_right = 1200.0
+offset_bottom = 855.6841
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.5998861, 0.5331255)
+scale = Vector2(0.5998861, 0.5131997)
 texture = ExtResource("3_gl783")
 
 [node name="botao nivel 1" parent="TextureRect" unique_id=395566915 instance=ExtResource("2_w08w3")]
@@ -86,6 +86,7 @@ offset_bottom = 914.4634
 scale = Vector2(1.2212454, 1.9012692)
 size_flags_horizontal = 4
 size_flags_vertical = 4
+metadata/_edit_use_anchors_ = true
 
 [node name="botao jogar agora" parent="TextureRect" unique_id=1879928583 instance=ExtResource("2_w08w3")]
 layout_mode = 0
@@ -97,6 +98,7 @@ scale = Vector2(1.2605598, 1.9201022)
 size_flags_horizontal = 4
 size_flags_vertical = 4
 text = "JOGAR         "
+metadata/_edit_use_anchors_ = true
 
 [node name="botao sair" type="Button" parent="TextureRect" unique_id=864585125]
 layout_mode = 1
@@ -150,12 +152,13 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_j6k2p")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_57co3")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_300bw")
 text = "agora"
+metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="TextureRect/botao nivel 1" to="." method="_on_botao_nivel_1_pressed"]
 [connection signal="pressed" from="TextureRect/botao jogar" to="." method="_on_botao_jogar_pressed"]
 [connection signal="pressed" from="TextureRect/botao jogar agora" to="." method="_on_botao_jogar_agora_pressed"]
 [connection signal="pressed" from="TextureRect/botao sair" to="." method="_on_button_pressed"]
-[connection signal="pressed" from="TextureRect/botaoAgora" to="." method="_on_botao_jogar_agora_pressed"]
 [connection signal="pressed" from="TextureRect/botaoAgora" to="." method="_on_botao_agora_pressed"]
+[connection signal="pressed" from="TextureRect/botaoAgora" to="." method="_on_botao_jogar_agora_pressed"]
 
 [editable path="TextureRect/botaoAgora"]

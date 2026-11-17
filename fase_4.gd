@@ -122,3 +122,7 @@ func _on_advanced_toggled(ativado: bool):
 func _on_slider_angulo_changed(valor: float):
 	# Rotaciona todo o HBoxContainer, levando os botões junto com a barra
 	container_telefone.rotation_degrees = valor
+
+
+func _on_confirmar_pressed() -> void:
+	get_tree().change_scene_to_file("res://fase_5_pix.tscn")
