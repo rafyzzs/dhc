@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bioh5m2r3ih72"]
 
 [ext_resource type="Script" uid="uid://bmuwnq8t5bnv1" path="res://transições/transicao_intro_nivel_1.gd" id="1_i7r55"]
-[ext_resource type="VideoStream" uid="uid://cdolwcrpaoim6" path="res://artes/Transições/Vídeo-Nivel-1.ogv" id="2_6acd6"]
+[ext_resource type="VideoStream" uid="uid://uvoo25x0av51" path="res://artes/Transições/Vídeo-Nivel-1-Final.ogv" id="2_i7r55"]
 
 [node name="transicao_intro_nivel1" type="Control" unique_id=81851381]
 layout_mode = 3
@@ -19,7 +19,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-stream = ExtResource("2_6acd6")
+stream = ExtResource("2_i7r55")
 autoplay = true
 expand = true
 

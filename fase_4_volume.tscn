@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cy43sl3lab232"]
 
-[ext_resource type="Script" uid="uid://bwu8fj3ic7off" path="res://fase_3_volume.gd" id="1_d87gn"]
+[ext_resource type="Script" uid="uid://bwu8fj3ic7off" path="res://fase_4_volume.gd" id="1_d87gn"]
 [ext_resource type="Texture2D" uid="uid://cewe0hyuh4sno" path="res://assets/fundo_fase_3.png" id="2_hou47"]
 [ext_resource type="Texture2D" uid="uid://dyftqi3w88bhg" path="res://assets/flor.png" id="2_q0fkl"]
 [ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="3_1ar3u"]

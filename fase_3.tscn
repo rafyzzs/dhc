@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://m7epy3dcvksa"]
 
-[ext_resource type="Script" uid="uid://dxapo7t1kl1cr" path="res://fase_4.gd" id="1_r8388"]
+[ext_resource type="Script" uid="uid://dxapo7t1kl1cr" path="res://fase_3.gd" id="1_r8388"]
 [ext_resource type="FontFile" uid="uid://m31tc3y6h8mt" path="res://fontes/Uncial_Antiqua/UncialAntiqua-Regular.ttf" id="2_1lkm3"]
 [ext_resource type="Texture2D" uid="uid://ckoogqv48che6" path="res://artes/Cenarios/d567ef174742507.64a778db60d84.jpeg" id="2_5io7x"]
 [ext_resource type="Texture2D" uid="uid://2iamp3lj6p15" path="res://artes/UI/DarkFantasy2.png" id="4_1lkm3"]
@@ -92,7 +92,7 @@ region = Rect2(156, 125, 108, 81)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7lhsf"]
 
-[node name="Control" type="Control" unique_id=1012538455]
+[node name="Control2" type="Control" unique_id=1012538455]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -229,6 +229,7 @@ offset_right = 992.0
 offset_bottom = 417.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=346627668]
+visible = false
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1179974286]
 anchors_preset = 15

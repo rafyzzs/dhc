@@ -116,4 +116,4 @@ func _on_botao_sim_pressed() -> void:
 
 func _on_botao_nao_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://fase_4.tscn")
+	get_tree().change_scene_to_file("res://fase_3.tscn")

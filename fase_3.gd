@@ -135,7 +135,7 @@ func _on_confirmar_pressed() -> void:
 
 func _on_botao_sim_pressed() -> void:
 	get_tree().paused = false
-	get_tree().change_scene_to_file("res://fase_5_pix.tscn")
+	get_tree().change_scene_to_file("res://fase_4_volume.tscn")
 
 func _on_botao_nao_pressed() -> void:
 	get_tree().paused = false

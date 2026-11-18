@@ -209,7 +209,7 @@ func _voltar_fase_anterior() -> void:
 		return
 	saindo = true
 	jogador.bloqueado = true
-	get_tree().change_scene_to_file("res://fase_4.tscn")
+	get_tree().change_scene_to_file("res://fase_4_volume.tscn")
 
 func _voltar_ao_inicio() -> void:
 	if saindo:
