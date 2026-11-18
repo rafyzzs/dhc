@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://m31tc3y6h8mt" path="res://fontes/Uncial_Antiqua/UncialAntiqua-Regular.ttf" id="2_1lkm3"]
 [ext_resource type="Texture2D" uid="uid://ckoogqv48che6" path="res://artes/Cenarios/d567ef174742507.64a778db60d84.jpeg" id="2_5io7x"]
 [ext_resource type="Texture2D" uid="uid://2iamp3lj6p15" path="res://artes/UI/DarkFantasy2.png" id="4_1lkm3"]
+[ext_resource type="Texture2D" uid="uid://reu64qfx6t8m" path="res://artes/Cenarios/ConfirmarResposta2.png" id="5_5io7x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8fa43"]
 atlas = ExtResource("4_1lkm3")
@@ -88,6 +89,14 @@ texture = SubResource("AtlasTexture_gefyy")
 [sub_resource type="AtlasTexture" id="AtlasTexture_7lhsf"]
 atlas = ExtResource("4_1lkm3")
 region = Rect2(156, 125, 108, 81)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jbymy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cs00v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5io7x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7lhsf"]
 
 [node name="Control" type="Control" unique_id=1012538455]
 layout_mode = 3
@@ -226,4 +235,79 @@ offset_top = 334.0
 offset_right = 992.0
 offset_bottom = 417.0
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=346627668]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1179974286]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_5io7x")
+
+[node name="BotaoNao" type="Button" parent="CanvasLayer" unique_id=1977362925]
+anchors_preset = -1
+anchor_right = 0.004
+offset_left = 344.0
+offset_top = 613.0
+offset_right = 836.8
+offset_bottom = 786.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jbymy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cs00v")
+
+[node name="BotaoSim" type="Button" parent="CanvasLayer" unique_id=41306958]
+anchors_preset = -1
+anchor_right = 0.004
+offset_left = 906.0
+offset_top = 624.0
+offset_right = 1382.8
+offset_bottom = 774.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5io7x")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7lhsf")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1922827935]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = -671.0
+offset_top = 277.0
+offset_right = 386.0
+offset_bottom = 426.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 68
+text = "               DESEJA CONFIRMAR 
+                       A RESPOSTA?"
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=275350259]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = 122.0
+offset_top = 628.0
+offset_right = 360.0
+offset_bottom = 739.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 100
+text = "SIM"
+
+[node name="Label3" type="Label" parent="CanvasLayer" unique_id=639514096]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = -431.0
+offset_top = 640.0
+offset_right = -193.0
+offset_bottom = 751.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 100
+text = "NÃO"
+
 [connection signal="pressed" from="Confirmar" to="." method="_on_confirmar_pressed"]
+[connection signal="pressed" from="CanvasLayer/BotaoNao" to="." method="_on_botao_nao_pressed"]
+[connection signal="pressed" from="CanvasLayer/BotaoSim" to="." method="_on_botao_sim_pressed"]

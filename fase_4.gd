@@ -11,6 +11,9 @@ extends Control
 @onready var slider_principal = $ContainerTelefone/SliderPrincipal
 @onready var btn_mais = $ContainerTelefone/BtnMais
 
+# Referência para o CanvasLayer de confirmação na cena
+@onready var canvas_confirmacao = $CanvasLayer
+
 var segurando_menos: bool = false
 var segurando_mais: bool = false
 var tempo_segurando: float = 0.0
@@ -58,6 +61,11 @@ func _ready():
 	btn_menos.button_up.connect(_on_btn_up)
 	btn_mais.button_down.connect(_on_btn_mais_down)
 	btn_mais.button_up.connect(_on_btn_up)
+	
+	# Garante que o CanvasLayer de confirmação comece oculto e processe mesmo pausado
+	if canvas_confirmacao:
+		canvas_confirmacao.visible = false
+		canvas_confirmacao.process_mode = Node.PROCESS_MODE_ALWAYS
 	
 	atualizar_texto_telefone(0)
 
@@ -108,21 +116,28 @@ func atualizar_texto_telefone(valor_absoluto: int):
 func _on_advanced_toggled(ativado: bool):
 	if ativado:
 		var largura_tela = get_viewport_rect().size.x
-		# Redimensiona o container (a barra no meio vai esticar automaticamente por causa do Expand)
 		container_telefone.size.x = largura_tela - 40.0
 		container_telefone.position.x = 20.0
 	else:
-		# Volta pro tamanho pequeno padrão
 		container_telefone.size.x = 400.0
 		container_telefone.position = posicao_inicial_container
 		
-	# Atualiza o pivô do container para que a rotação continue girando a partir do centro correto
 	container_telefone.pivot_offset = container_telefone.size / 2.0
 
 func _on_slider_angulo_changed(valor: float):
-	# Rotaciona todo o HBoxContainer, levando os botões junto com a barra
 	container_telefone.rotation_degrees = valor
 
-
+# --- AO CLICAR EM CONFIRMAR ---
 func _on_confirmar_pressed() -> void:
+	get_tree().paused = true # Pausa o jogo
+	if canvas_confirmacao:
+		canvas_confirmacao.visible = true # Mostra o painel de confirmação
+
+func _on_botao_sim_pressed() -> void:
+	get_tree().paused = false
 	get_tree().change_scene_to_file("res://fase_5_pix.tscn")
+
+func _on_botao_nao_pressed() -> void:
+	get_tree().paused = false
+	if canvas_confirmacao:
+		canvas_confirmacao.visible = false
