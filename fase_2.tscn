@@ -158,7 +158,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hffhq"]
-size = Vector2(77, 18.5)
+size = Vector2(48.5, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lw6g8"]
+size = Vector2(69, 65)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oqp75"]
 
@@ -443,6 +446,7 @@ position = Vector2(-1.66893e-06, 9.582735)
 shape = SubResource("CircleShape2D_ahknw")
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=366979877]
+collision_layer = 2
 script = ExtResource("11_ch500")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=709391754]
@@ -459,8 +463,14 @@ frame_progress = 0.20875499
 [node name="AreaPiso" type="Area2D" parent="CharacterBody2D" unique_id=931767621]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/AreaPiso" unique_id=163807869]
-position = Vector2(1428, 751)
+position = Vector2(1437.25, 765)
 shape = SubResource("RectangleShape2D_hffhq")
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" unique_id=1006383383]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" unique_id=1782351374]
+position = Vector2(1435.5, 812.5)
+shape = SubResource("RectangleShape2D_lw6g8")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2041663666]
 visible = false
@@ -496,5 +506,6 @@ theme_override_styles/normal = SubResource("StyleBoxEmpty_se2tv")
 [connection signal="body_entered" from="Yes2Button/AreaYes" to="." method="_on_area_yes_body_entered"]
 [connection signal="body_entered" from="Restart/AreaRestart" to="." method="_on_area_restart_body_entered"]
 [connection signal="body_entered" from="CharacterBody2D/AreaPiso" to="CharacterBody2D" method="_on_area_piso_body_entered"]
+[connection signal="body_entered" from="CharacterBody2D/Area2D" to="CharacterBody2D" method="_on_area_2d_body_entered"]
 [connection signal="pressed" from="CanvasLayer/BotaoNao" to="." method="_on_botao_nao_pressed"]
 [connection signal="pressed" from="CanvasLayer/BotaoSim" to="." method="_on_botao_sim_pressed"]
