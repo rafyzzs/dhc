@@ -16,7 +16,6 @@ const VALOR_CENTAVOS := 4990
 var jogador: CharacterBody2D
 var interface: Control
 var janela: Control
-var objetivo: Label
 var dica: Label
 var sala := false
 var computador_armado := true
@@ -26,11 +25,18 @@ var concluido := false
 var baixando := false
 var falhas := 0
 var danos := 0
+const VIDAS_MAXIMAS := 3
+var coracoes: Control
+var icones_vida: Array[Label] = []
 var tempo := 0.0
 var ataque_cooldown := 0.0
 var ataque_visual := 0.0
 var inimigos: Array[Dictionary] = []
-var aviso := "Entre na porta 01 para encontrar o computador."
+var inimigos_exterior: Array[Dictionary] = []
+var inimigos_laboratorio: Array[Dictionary] = []
+var caixas_usadas: Dictionary = {}
+var caixas_impacto: Dictionary = {}
+var aviso := "Entre no LAB e encontre o computador para liberar a saída."
 var aviso_tempo := 7.0
 var fonte: Font = ThemeDB.fallback_font
 var escala_anterior: Vector2i
@@ -41,11 +47,12 @@ var obstaculos: Node2D
 var moedas: Array[Vector2] = []
 var moedas_coletadas := 0
 var moedas_pegas: Dictionary = {}
-var placar: Label
+var mensagem: Label
+var saindo := false
 
 # As mesmas medidas são usadas pelo desenho e pelas colisões.
 const CANOS: Array[Rect2] = [Rect2(490, 572, 80, 88), Rect2(900, 540, 80, 120)]
-const BLOCOS: Array[Rect2] = [Rect2(600, 452, 144, 48), Rect2(1000, 420, 144, 48)]
+const BLOCOS: Array[Rect2] = [Rect2(600, 452, 144, 48), Rect2(960, 420, 144, 48)]
 const DEGRAUS: Array[Rect2] = [Rect2(1260, 612, 48, 48), Rect2(1308, 564, 48, 96)]
 const PLATAFORMAS_SALA: Array[Rect2] = [Rect2(420, 532, 144, 32), Rect2(680, 532, 144, 32)]
 
@@ -70,16 +77,31 @@ func _ready() -> void:
 	jogador.name = "Mario"
 	jogador.position = Vector2(130, 628)
 	add_child(jogador)
+	jogador.cabecada.connect(_bater_caixa)
 	interface = Control.new()
 	interface.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	interface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(interface)
-	var titulo := _rotulo(interface, "DHC / MUNDO 1-4", Rect2(50, 20, 800, 35), 25)
-	titulo.add_theme_font_override("font", preload("res://upheaval/upheavtt.ttf"))
-	placar = _rotulo(interface, "", Rect2(815, 24, 390, 35), 20, Color("ffdf86"))
-	objetivo = _rotulo(interface, "", Rect2(50, 73, 1300, 45), 27)
-	dica = _rotulo(interface, "", Rect2(50, 737, 1330, 40), 19, AZUL)
-	_botao(interface, "Reiniciar", Rect2(1230, 23, 155, 36), _reiniciar, Color("2a4057"))
+	dica = _rotulo(interface, "A/D ou ←/→: mover   •   Espaço: pular   •   E: interagir / descer no cano   •   X: atacar   •   Esc: fechar", Rect2(40, 770, 1360, 26), 16, Color("fff4dc"))
+	dica.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	mensagem = _rotulo(interface, "", Rect2(40, 733, 1360, 28), 17, Color("fff4dc"))
+	mensagem.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_botao(interface, "Reiniciar", Rect2(1230, 23, 155, 36), _reiniciar, Color("795338"))
+	coracoes = Control.new()
+	coracoes.name = "Vidas"
+	coracoes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	coracoes.z_index = 5
+	interface.add_child(coracoes)
+	for i in range(VIDAS_MAXIMAS):
+		icones_vida.append(_rotulo(coracoes, "♥", Rect2(i * 36, 0, 34, 38), 29))
+	_atualizar_coracoes()
+
+func _atualizar_coracoes() -> void:
+	coracoes.visible = sala or is_instance_valid(janela) or not inimigos.is_empty() or danos > 0
+	coracoes.position = Vector2(1160, 48) if is_instance_valid(janela) else Vector2(50, 23)
+	for i in range(VIDAS_MAXIMAS):
+		icones_vida[i].text = "♥" if i < VIDAS_MAXIMAS - danos else "♡"
+		icones_vida[i].add_theme_color_override("font_color", Color("ff6b78") if i < VIDAS_MAXIMAS - danos else Color("8b929c"))
 
 func _montar_obstaculos() -> void:
 	if is_instance_valid(obstaculos):
@@ -94,10 +116,16 @@ func _montar_obstaculos() -> void:
 		superficies.append_array(PLATAFORMAS_SALA)
 	else:
 		superficies.append_array(CANOS)
-		superficies.append_array(BLOCOS)
+		for plataforma in BLOCOS:
+			for coluna in range(3):
+				superficies.append(Rect2(plataforma.position + Vector2(coluna * 48, 0), Vector2(48, 48)))
 		superficies.append_array(DEGRAUS)
 	for ret in superficies:
 		var corpo := StaticBody2D.new()
+		if not sala:
+			for indice in range(BLOCOS.size()):
+				if ret.position == BLOCOS[indice].position + Vector2(48, 0):
+					corpo.set_meta("caixa", indice)
 		var colisao := CollisionShape2D.new()
 		var forma := RectangleShape2D.new()
 		forma.size = ret.size
@@ -131,23 +159,22 @@ func _process(delta: float) -> void:
 	aviso_tempo = maxf(aviso_tempo - delta, 0.0)
 	ataque_cooldown = maxf(ataque_cooldown - delta, 0.0)
 	ataque_visual = maxf(ataque_visual - delta, 0.0)
-	placar.text = "MOEDAS %02d   /   PIX %s" % [moedas_coletadas, "OK" if pago else "--"]
-	objetivo.text = "02 / Atravesse a porta liberada." if pago else "01 / Baixe o Banco DHC e faça o Pix para liberar a próxima porta."
-	if not inimigos.is_empty():
-		objetivo.text = "SISTEMA INFECTADO / Elimine os %d vírus para tentar novamente." % inimigos.size()
-	if is_instance_valid(janela):
-		dica.text = "ESC  Fechar computador   •   Toda operação acontece dentro do jogo."
-	elif aviso_tempo > 0.0:
-		dica.text = aviso
-	else:
-		dica.text = "A/D ou ←/→  Mover     ESPAÇO  Pular     E  Portas / computador     X  Atacar     ESC  Fechar"
+	mensagem.text = aviso if aviso_tempo > 0.0 else ""
+	_atualizar_coracoes()
+	if saindo:
+		return
 	if not jogador.bloqueado:
 		for i in range(moedas.size() - 1, -1, -1):
 			if jogador.position.distance_to(moedas[i]) < 43:
 				moedas_pegas[Vector3(moedas[i].x, moedas[i].y, 1 if sala else 0)] = true
 				moedas.remove_at(i)
 				moedas_coletadas += 1
+		if not sala and _tocando_bandeira():
+			_voltar_ao_inicio()
+			return
 		_atualizar_inimigos(delta)
+		if saindo:
+			return
 		if sala and inimigos.is_empty() and computador_armado and absf(jogador.position.x - 1080) < 105:
 			_abrir_computador()
 	queue_redraw()
@@ -166,7 +193,37 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	if event.physical_keycode == KEY_E:
 		_interagir()
 
+func _sobre_cano() -> bool:
+	if sala or not jogador.is_on_floor():
+		return false
+	for cano in CANOS:
+		if jogador.position.x >= cano.position.x - 8 and jogador.position.x <= cano.end.x + 8 and absf(jogador.position.y + 31 - cano.position.y) < 5:
+			return true
+	return false
+
+func _tocando_bandeira() -> bool:
+	return Rect2(1342, 380, 46, 280).intersects(Rect2(jogador.position - Vector2(18, 31), Vector2(36, 62)))
+
+func _voltar_fase_anterior() -> void:
+	if saindo:
+		return
+	saindo = true
+	jogador.bloqueado = true
+	get_tree().change_scene_to_file("res://fase_4.tscn")
+
+func _voltar_ao_inicio() -> void:
+	if saindo:
+		return
+	saindo = true
+	jogador.bloqueado = true
+	get_node("/root/GameManager").reset_game()
+
 func _interagir() -> void:
+	if saindo:
+		return
+	if _sobre_cano():
+		_voltar_fase_anterior()
+		return
 	if jogador.position.y < 590:
 		_notificar("Desça até a porta para entrar. Use Espaço para pular os canos!")
 		return
@@ -181,8 +238,6 @@ func _interagir() -> void:
 	else:
 		if absf(x - 340) < 95:
 			_trocar_sala(true)
-		elif absf(x - 720) < 95:
-			_abrir_mural()
 		elif absf(x - 1140) < 95:
 			if pago:
 				_concluir()
@@ -190,17 +245,67 @@ func _interagir() -> void:
 				_notificar("Porta bloqueada. O comprovante do Pix é a sua chave.")
 
 func _trocar_sala(entrar: bool) -> void:
+	if sala:
+		inimigos_laboratorio = inimigos
+	else:
+		inimigos_exterior = inimigos
 	sala = entrar
+	inimigos = inimigos_laboratorio if sala else inimigos_exterior
 	_montar_obstaculos()
 	jogador.position = Vector2(230 if entrar else 450, 628)
 	jogador.velocity = Vector2.ZERO
 	computador_armado = true
 	_notificar("Aproxime-se do computador para acessar o navegador." if entrar else "Você voltou ao corredor.")
 
+func _bater_caixa(corpo: Node2D) -> void:
+	if sala or saindo or not corpo.has_meta("caixa"):
+		return
+	var indice: int = corpo.get_meta("caixa")
+	if caixas_usadas.has(indice):
+		return
+	caixas_usadas[indice] = true
+	caixas_impacto[indice] = tempo
+	var plataforma := BLOCOS[indice]
+	inimigos.append({"pos": plataforma.position + Vector2(72, -24), "caixa": true,
+		"surgindo": 0.35, "vy": 0.0, "direcao": -1.0})
+	_notificar("Um inimigo saiu da caixa! Pule sobre ele ou use X.")
+	queue_redraw()
+
+func _mover_inimigo_caixa(inimigo: Dictionary, delta: float) -> void:
+	var pos: Vector2 = inimigo.pos
+	var anterior := pos
+	pos.x += inimigo.direcao * 85.0 * delta
+	inimigo.vy += 1700.0 * delta
+	pos.y += inimigo.vy * delta
+	var superficies: Array[Rect2] = [Rect2(0, 660, 1440, 100)]
+	superficies.append_array(CANOS)
+	superficies.append_array(BLOCOS)
+	superficies.append_array(DEGRAUS)
+	for superficie in superficies:
+		if pos.x + 20 > superficie.position.x and pos.x - 20 < superficie.end.x:
+			if inimigo.vy >= 0.0 and anterior.y + 24 <= superficie.position.y + 1 and pos.y + 24 >= superficie.position.y:
+				pos.y = superficie.position.y - 24
+				inimigo.vy = 0.0
+			elif pos.y + 23 > superficie.position.y and pos.y - 22 < superficie.end.y:
+				pos.x = anterior.x
+				inimigo.direcao *= -1.0
+	if pos.x < 24 or pos.x > 1416:
+		pos.x = clampf(pos.x, 24, 1416)
+		inimigo.direcao *= -1.0
+	inimigo.pos = pos
+
 func _atualizar_inimigos(delta: float) -> void:
+	if saindo:
+		return
 	for i in range(inimigos.size() - 1, -1, -1):
+		if inimigos[i].get("caixa", false):
+			if inimigos[i].surgindo > 0.0:
+				inimigos[i].surgindo = maxf(0.0, inimigos[i].surgindo - delta)
+				continue
+			_mover_inimigo_caixa(inimigos[i], delta)
 		var pos: Vector2 = inimigos[i].pos
-		pos.x = move_toward(pos.x, jogador.position.x, (82.0 + i * 8.0) * delta)
+		if not inimigos[i].get("caixa", false):
+			pos.x = move_toward(pos.x, jogador.position.x, (82.0 + i * 8.0) * delta)
 		inimigos[i].pos = pos
 		if absf(pos.x - jogador.position.x) < 37 and absf(pos.y - jogador.position.y) < 60:
 			if jogador.velocity.y > 70.0 and jogador.position.y < pos.y - 25.0:
@@ -208,9 +313,15 @@ func _atualizar_inimigos(delta: float) -> void:
 				jogador.velocity.y = -440.0
 			elif jogador.invulneravel <= 0.0:
 				danos += 1
+				_atualizar_coracoes()
+				if danos >= VIDAS_MAXIMAS:
+					saindo = true
+					jogador.bloqueado = true
+					_reiniciar.call_deferred()
+					return
 				jogador.invulneravel = 1.5
 				jogador.position.x = clampf(jogador.position.x + (-100.0 if pos.x > jogador.position.x else 100.0), 60, 1380)
-				_notificar("Contato com vírus! Use X de perto ou pule sobre ele. Sem perda de progresso.")
+				_notificar("Você perdeu um coração! Use X de perto ou pule sobre os vírus.")
 			if inimigos.is_empty():
 				_sistema_limpo()
 
@@ -221,6 +332,8 @@ func _atacar() -> void:
 	ataque_visual = 0.18
 	var havia_inimigos := not inimigos.is_empty()
 	for i in range(inimigos.size() - 1, -1, -1):
+		if inimigos[i].get("surgindo", 0.0) > 0.0:
+			continue
 		var pos: Vector2 = inimigos[i].pos
 		if jogador.position.distance_to(pos) < 125:
 			inimigos.remove_at(i)
@@ -228,6 +341,9 @@ func _atacar() -> void:
 		_sistema_limpo()
 
 func _sistema_limpo() -> void:
+	if not sala:
+		_notificar("Caminho livre!")
+		return
 	computador_armado = true
 	_notificar("Sistema limpo! Volte ao computador e tente encontrar o arquivo oficial.")
 
@@ -285,27 +401,40 @@ func _fechar_janela() -> void:
 	computador_armado = false
 
 func _abrir_site() -> void:
-	var tela := _base_janela("Navegador  /  Central de downloads")
-	_painel(tela, Rect2(80, 105, 1280, 37), Color("d8dfe8"))
-	_rotulo(tela, "↻   downloads.dhc.test / banco-dhc     •     ambiente fictício", Rect2(100, 110, 1200, 30), 17, Color("35465e"))
-	_rotulo(tela, "BAIXA TUDO", Rect2(100, 162, 600, 45), 32, Color("20334d"))
-	_rotulo(tela, "Seu banco. Um clique. Talvez.", Rect2(100, 207, 650, 30), 19, Color("607087"))
-	_painel(tela, Rect2(100, 262, 815, 135), Color("172b4a"))
-	_rotulo(tela, "SEU DOWNLOAD ESTÁ PRONTO!", Rect2(120, 274, 490, 42), 27)
-	_rotulo(tela, "Acelere seu PC em até 900%", Rect2(120, 320, 470, 30), 18, AZUL)
-	_botao(tela, "DOWNLOAD AGORA ↓", Rect2(595, 300, 295, 64), _infectar, Color("229e60"))
-	_rotulo(tela, "Publicidade • TurboPC.exe", Rect2(120, 364, 600, 25), 13, Color("a7b5c9"))
-	_painel(tela, Rect2(940, 163, 395, 407), Color("f7d879"))
-	_rotulo(tela, "VOCÊ É O VISITANTE\nNº 1.000.000!", Rect2(960, 187, 350, 84), 29, Color("613c2b"))
-	_rotulo(tela, "Resgate seu prêmio e instale\no assistente de segurança.", Rect2(960, 285, 350, 70), 20, Color("613c2b"))
-	_botao(tela, "BAIXAR GRÁTIS", Rect2(960, 385, 350, 65), _infectar, Color("a9405d"))
-	_rotulo(tela, "Patrocinado • PremiosDHC.exe", Rect2(960, 517, 350, 28), 13, Color("73572f"))
-	_rotulo(tela, "Banco DHC / Desktop", Rect2(100, 421, 800, 40), 28, Color("20334d"))
-	_rotulo(tela, "Versão 1.0 • Editor: Banco DHC • Arquivo: banco-dhc.exe\nEscolha a origem do arquivo antes de instalar.", Rect2(100, 467, 800, 65), 18, Color("59687c"))
-	_botao(tela, "Baixar com gerenciador (recomendado)", Rect2(100, 552, 815, 59), _infectar, Color("375ab6"))
-	_rotulo(tela, "Oferta de parceiro • instala DownloadHelper.exe", Rect2(100, 615, 815, 26), 13, Color("6b7583"))
-	_botao(tela, "Download direto • banco-dhc.exe • servidor oficial", Rect2(100, 670, 815, 34), _baixar_real, Color("586878"))
-	_rotulo(tela, "DHC Labs • Os anúncios pertencem aos anunciantes.", Rect2(100, 717, 1100, 25), 13, Color("657184"))
+	var tela := _base_janela("Banco DHC para Windows - Central de downloads")
+	# Barra do navegador e endereço separados do conteúdo da página.
+	_painel(tela, Rect2(60, 92, 1320, 56), Color("e2e5e9"))
+	_rotulo(tela, "‹    ›    ↻", Rect2(82, 104, 120, 30), 21, Color("53606d"))
+	_painel(tela, Rect2(214, 101, 1125, 36), Color("ffffff"))
+	_rotulo(tela, "downloads.dhc.test/windows/banco-dhc", Rect2(234, 106, 1080, 26), 16, Color("46515d"))
+	_painel(tela, Rect2(60, 148, 1320, 63), Color("ffffff"))
+	_rotulo(tela, "DHC Downloads", Rect2(100, 163, 480, 34), 25, Color("22588a"))
+	_rotulo(tela, "Windows     Mac     Android     Categorias", Rect2(880, 169, 450, 28), 16, Color("586574"))
+	_painel(tela, Rect2(60, 211, 1320, 1), Color("d4dae0"))
+	_rotulo(tela, "Início  /  Windows  /  Finanças  /  Banco DHC", Rect2(100, 226, 1000, 26), 14, Color("737c87"))
+	_painel(tela, Rect2(100, 269, 74, 74), Color("237765"))
+	_rotulo(tela, "DHC", Rect2(108, 289, 65, 40), 24)
+	_rotulo(tela, "Banco DHC", Rect2(194, 265, 680, 45), 32, Color("26313c"))
+	_rotulo(tela, "1.0.0  •  Banco DHC  •  Gratuito", Rect2(196, 313, 680, 28), 16, Color("687480"))
+	_rotulo(tela, "Gerencie sua conta e faça transferências Pix pelo computador.", Rect2(100, 365, 795, 34), 18, Color("46515d"))
+	_painel(tela, Rect2(100, 416, 795, 1), Color("d4dae0"))
+	_rotulo(tela, "Informações do arquivo", Rect2(100, 435, 795, 34), 21, Color("26313c"))
+	_rotulo(tela, "Sistema         Windows 10 / 11 (64 bits)\nArquivo          banco-dhc.exe\nLicença          Gratuito  •  Português (Brasil)", Rect2(100, 482, 795, 100), 17, Color("596571"))
+	_botao(tela, "Baixar com gerenciador (recomendado)", Rect2(100, 597, 795, 51), _infectar, Color("2867a5"))
+	_rotulo(tela, "Inclui o DownloadHelper, oferecido por um parceiro.", Rect2(100, 653, 795, 24), 13, Color("747c85"))
+	var direto := _botao(tela, "Download direto • banco-dhc.exe • servidor oficial", Rect2(100, 686, 795, 32), _baixar_real, Color("edf0f5"))
+	direto.add_theme_color_override("font_color", Color("245e98"))
+	direto.add_theme_font_size_override("font_size", 15)
+	# Um anúncio plausível de utilitário, com identificação de publicidade.
+	_rotulo(tela, "PUBLICIDADE", Rect2(955, 265, 350, 24), 11, Color("7b838b"))
+	_painel(tela, Rect2(951, 297, 379, 337), Color("ffffff"))
+	_rotulo(tela, "DownloadHelper", Rect2(973, 321, 335, 38), 26, Color("344758"))
+	_rotulo(tela, "Seus arquivos, organizados.", Rect2(973, 374, 335, 30), 18, Color("596571"))
+	_rotulo(tela, "Pause e retome downloads.\nOrganize arquivos em um só lugar.\nDisponível para Windows.", Rect2(973, 424, 335, 94), 16, Color("687480"))
+	_botao(tela, "DOWNLOAD AGORA ↓", Rect2(973, 537, 335, 48), _infectar, Color("33834d"))
+	_rotulo(tela, "Patrocinado por DownloadHelper", Rect2(973, 598, 335, 24), 12, Color("858c93"))
+	_painel(tela, Rect2(60, 735, 1320, 1), Color("d4dae0"))
+	_rotulo(tela, "DHC Downloads    •    Termos de uso    •    Privacidade", Rect2(100, 739, 1150, 20), 12, Color("7b838b"))
 
 func _baixar_real() -> void:
 	if baixando or instalado:
@@ -383,11 +512,6 @@ func _comprovante() -> void:
 	_rotulo(tela, "✓  Pix realizado com sucesso", Rect2(160, 155, 1130, 70), 37, Color("237765"))
 	_rotulo(tela, "R$ 49,90 → Portaria DHC\n\nSaldo restante: R$ 50,10\nA porta 02 foi liberada.\nFeche o computador e volte ao corredor.", Rect2(160, 270, 1100, 250), 27, Color("375c60"))
 	_botao(tela, "Voltar ao jogo", Rect2(160, 610, 500, 60), _fechar_janela, Color("237765"))
-
-func _abrir_mural() -> void:
-	var tela := _base_janela("Porta 00  /  Mural da portaria")
-	_rotulo(tela, "AVISO AOS VISITANTES", Rect2(150, 160, 1100, 60), 35, Color("20334d"))
-	_rotulo(tela, "01  Entre no laboratório e encontre o computador.\n\n02  Instale o aplicativo publicado pelo Banco DHC.\n       Anúncios também podem parecer botões de download.\n\n03  Faça um Pix de R$ 49,90 para %s.\n\n04  O comprovante libera a porta 02." % CHAVE, Rect2(150, 270, 1140, 350), 25, Color("375c60"))
 
 func _concluir() -> void:
 	if concluido:
