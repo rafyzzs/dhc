@@ -17,12 +17,12 @@ var etapa_atual: int = 0
 # Equações e suas respectivas respostas
 
 var equacoes = [
-	{"pergunta": "7 × 8 = ?", "resposta": 56},
+	{"pergunta": "1 + 1 = ?", "resposta": 2},
+	{"pergunta": "10 + 20 = ?", "resposta": 30},
+	{"pergunta": "8 - 2 + 3 = ?", "resposta": 9},
+	{"pergunta": "5 x 5 = ?", "resposta": 25},
+	{"pergunta": "1 + 2 x 5 = ?", "resposta": 11},
 	{"pergunta": "13 × 9 = ?", "resposta": 117},
-	{"pergunta": "24 × 7 = ?", "resposta": 168},
-	{"pergunta": "x² - 5x + 6 = 0. Qual a maior raiz?", "resposta": 3},
-	{"pergunta": "x² - 7x + 12 = 0. Qual a menor raiz?", "resposta": 3},
-	{"pergunta": "(18 × 4) - (36 ÷ 3) = ?", "resposta": 60},
 	{"pergunta": "(-9 × 4) + 11 = ?", "resposta": 25},
 	{"pergunta": "3x + 7 = 28. Quanto vale x?", "resposta": 7},
 	{"pergunta": "x² - 9x + 20 = 0. Qual a maior raiz?", "resposta": 5},

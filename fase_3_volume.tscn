@@ -44,12 +44,13 @@ step = 10.0
 
 [node name="VolumeTitulo" type="Label" parent="." unique_id=1889157340]
 layout_mode = 0
-offset_left = 757.0
-offset_top = 122.0
-offset_right = 1045.0
-offset_bottom = 155.0
+offset_left = 717.0
+offset_top = 128.0
+offset_right = 1093.0
+offset_bottom = 172.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_1ar3u")
-theme_override_font_sizes/font_size = 36
+theme_override_font_sizes/font_size = 47
 text = "VOLUME DO JOGO"
 
 [node name="EquationLabel" type="Label" parent="." unique_id=1744450815]
@@ -58,6 +59,7 @@ offset_left = 600.0
 offset_top = 336.0
 offset_right = 1200.0
 offset_bottom = 416.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_1ar3u")
 theme_override_font_sizes/font_size = 48
 text = "5 + 3 = ?"
@@ -89,22 +91,23 @@ text = "CONFIRMAR"
 
 [node name="InstructionLabel" type="Label" parent="." unique_id=1397291069]
 layout_mode = 0
-offset_left = 551.0
-offset_top = 424.0
-offset_right = 1251.0
-offset_bottom = 464.0
+offset_left = 479.0
+offset_top = 441.0
+offset_right = 1351.0
+offset_bottom = 481.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_1ar3u")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 41
 text = "Responda para aumentar o volume em 10%"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="FlowerButton" type="TextureButton" parent="." unique_id=1332633984]
 layout_mode = 0
-offset_left = 62.0
-offset_top = 741.0
-offset_right = 119.0
-offset_bottom = 867.825
+offset_left = 61.0
+offset_top = 756.0
+offset_right = 118.0
+offset_bottom = 882.825
 texture_normal = ExtResource("2_q0fkl")
 stretch_mode = 5
 
