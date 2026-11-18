@@ -1,10 +1,13 @@
 extends Control
 
 @onready var label_data = $HBoxContainer/VBoxContainer3/Data
-@onready var label_tentativas = $HBoxContainer/VBoxContainer3/Tentativa
+@onready var label_tentativas = $Tentativa
 @onready var btn_antes = $HBoxContainer/Antes
 @onready var btn_depois = $HBoxContainer/Depois
-@onready var btn_yes = $HBoxContainer/VBoxContainer3/Yes2Button
+@onready var btn_yes = $Yes2Button
+
+# Referência para o CanvasLayer criado na cena
+@onready var canvas_confirmacao = $CanvasLayer 
 
 @onready var label_antes_1 = $HBoxContainer/VBoxContainer/LabelAntes1
 @onready var label_antes_2 = $HBoxContainer/VBoxContainer/LabelAntes2
@@ -22,30 +25,32 @@ var historico_depois: Array = []
 var meses = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"]
 
 var pode_acionar: bool = true
+var ja_interagiu_yes: bool = false
 
 func _ready():
 	btn_antes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn_depois.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
+	if canvas_confirmacao:
+		canvas_confirmacao.visible = false
+		# Faz a janela inteira e seus botões continuarem processando cliques mesmo pausados
+		canvas_confirmacao.process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	resetar_fase()
 
 func resetar_fase():
-	# Reseta o intervalo de tempo para 1900 até a data atual
 	tempo_minimo = Time.get_unix_time_from_datetime_string("1900-01-01T00:00:00")
 	tempo_maximo = Time.get_unix_time_from_system()
 	tentativas = 0
 	
-	# Limpa os arrays de histórico
 	historico_antes.clear()
 	historico_depois.clear()
 	
-	# Limpa as labels de texto do histórico
 	label_antes_1.text = ""
 	label_antes_2.text = ""
 	label_depois_1.text = ""
 	label_depois_2.text = ""
 	
-	# Gera o palpite inicial novamente
 	_gerar_palpite()
 
 func _gerar_palpite():
@@ -65,12 +70,14 @@ func _atualizar_historico(lista_historico: Array, labels_destino: Array, novo_te
 	labels_destino[1].text = lista_historico[1] if lista_historico.size() > 1 else ""
 
 func acionar_antes():
+	if canvas_confirmacao.visible: return
 	_atualizar_historico(historico_antes, [label_antes_1, label_antes_2], string_palpite_atual)
 	tempo_maximo = palpite_atual
 	tentativas += 1
 	_gerar_palpite()
 
 func acionar_depois():
+	if canvas_confirmacao.visible: return
 	_atualizar_historico(historico_depois, [label_depois_1, label_depois_2], string_palpite_atual)
 	tempo_minimo = palpite_atual
 	tentativas += 1
@@ -91,10 +98,22 @@ func _on_area_depois_body_entered(body):
 		pode_acionar = true
 
 func _on_area_yes_body_entered(body):
-	if body.name == "Personagem":
-		get_tree().change_scene_to_file("res://fase_3_volume.tscn")
+	if body.name == "Personagem" and not ja_interagiu_yes:
+		ja_interagiu_yes = true
+		get_tree().paused = true # Pausa o jogo ao tocar no YES
+		if canvas_confirmacao:
+			canvas_confirmacao.visible = true
 
-# Função do botão Restart conectada à Area2D
 func _on_area_restart_body_entered(body: Node2D) -> void:
-	if body.name == "Personagem":
+	if body.name == "Personagem" and not canvas_confirmacao.visible:
 		resetar_fase()
+
+func _on_botao_sim_pressed() -> void:
+	get_tree().paused = false
+	canvas_confirmacao.visible = false
+	await get_tree().create_timer(1.0).timeout
+	ja_interagiu_yes = false
+
+func _on_botao_nao_pressed() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://fase_4.tscn")

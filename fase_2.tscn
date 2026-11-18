@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://cpiltj630t42v" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Icons/IconsOutline_16px/Icon12.png" id="10_bsee3"]
 [ext_resource type="Script" uid="uid://5yromjq56peh" path="res://character_body_2d.gd" id="11_ch500"]
 [ext_resource type="Texture2D" uid="uid://dw621h5miapvb" path="res://assets/enemies.png" id="12_se2tv"]
+[ext_resource type="Texture2D" uid="uid://dkcoctyt8cor2" path="res://artes/ConfirmarResposta1.png" id="13_se2tv"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxik6"]
 texture = ExtResource("4_2am8a")
@@ -31,14 +32,14 @@ font_size = 140
 outline_size = 20
 outline_color = Color(0, 0, 0, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpy5x"]
-size = Vector2(44.32927, 23.050362)
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xe686"]
 texture = ExtResource("5_cjr2x")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u7gu3"]
 size = Vector2(175, 224)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpy5x"]
+size = Vector2(44.32927, 23.050362)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ahknw"]
 size = Vector2(1913, 153)
@@ -159,6 +160,10 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hffhq"]
 size = Vector2(77, 18.5)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oqp75"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_se2tv"]
+
 [node name="Control" type="Control" unique_id=1771902197]
 layout_mode = 3
 anchors_preset = 15
@@ -226,6 +231,24 @@ offset_right = 1235.0
 offset_bottom = 636.0
 color = Color(0.36078432, 0.5803922, 0.9882353, 1)
 
+[node name="ColorRect6" type="ColorRect" parent="." unique_id=450090359]
+layout_mode = 0
+offset_left = 509.0
+offset_top = 106.0
+offset_right = 780.0
+offset_bottom = 187.0
+scale = Vector2(1.1030529, 1.6862112)
+color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+
+[node name="ColorRect7" type="ColorRect" parent="." unique_id=200483251]
+layout_mode = 0
+offset_left = 1312.0001
+offset_top = 43.0
+offset_right = 1583.0001
+offset_bottom = 124.0
+scale = Vector2(1.0857959, 1.6216439)
+color = Color(0.36078432, 0.5803922, 0.9882353, 1)
+
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1143756377]
 layout_mode = 1
 anchors_preset = 8
@@ -233,13 +256,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -725.0
-offset_top = -117.0
-offset_right = 836.0
-offset_bottom = 117.0
+offset_left = -777.0
+offset_top = -182.0
+offset_right = 947.0
+offset_bottom = 52.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.922456, 0.8642054)
 theme_override_constants/separation = 50
+alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer" unique_id=2037712271]
 layout_mode = 2
@@ -290,7 +315,7 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
 theme_override_constants/shadow_outline_size = 0
-text = "Esse é seu aniversário?"
+text = "iNFORME SUA DATA DE NASCIMENTO"
 label_settings = SubResource("LabelSettings_gnq5l")
 horizontal_alignment = 1
 
@@ -304,29 +329,6 @@ text = "Data"
 label_settings = SubResource("LabelSettings_lw6g8")
 horizontal_alignment = 1
 vertical_alignment = 1
-
-[node name="Tentativa" type="Label" parent="HBoxContainer/VBoxContainer3" unique_id=1786699556]
-layout_mode = 2
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 18
-theme_override_constants/shadow_outline_size = 0
-theme_override_fonts/font = ExtResource("3_u0tcw")
-theme_override_font_sizes/font_size = 50
-text = "TENTATIVA"
-horizontal_alignment = 1
-
-[node name="Yes2Button" type="Sprite2D" parent="HBoxContainer/VBoxContainer3" unique_id=63889574]
-position = Vector2(1141.5, 453)
-scale = Vector2(4.4891315, 3.861111)
-texture = ExtResource("7_y30lw")
-
-[node name="AreaYes" type="Area2D" parent="HBoxContainer/VBoxContainer3/Yes2Button" unique_id=166667115]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HBoxContainer/VBoxContainer3/Yes2Button/AreaYes" unique_id=1972964727]
-z_index = 2
-position = Vector2(2.0048542, -1.553962)
-shape = SubResource("RectangleShape2D_bpy5x")
 
 [node name="Depois" type="Button" parent="HBoxContainer" unique_id=671839419]
 layout_mode = 2
@@ -363,6 +365,33 @@ theme_override_font_sizes/font_size = 30
 text = "Data2"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Yes2Button" type="Sprite2D" parent="." unique_id=63889574]
+position = Vector2(1655, 767)
+scale = Vector2(4.4891315, 3.861111)
+texture = ExtResource("7_y30lw")
+
+[node name="AreaYes" type="Area2D" parent="Yes2Button" unique_id=166667115]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Yes2Button/AreaYes" unique_id=1972964727]
+z_index = 2
+position = Vector2(2.0048542, -1.553962)
+shape = SubResource("RectangleShape2D_bpy5x")
+
+[node name="Tentativa" type="Label" parent="." unique_id=1786699556]
+layout_mode = 0
+offset_left = -80.0
+offset_top = 9.0
+offset_right = 488.0
+offset_bottom = 55.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 18
+theme_override_constants/shadow_outline_size = 0
+theme_override_fonts/font = ExtResource("3_u0tcw")
+theme_override_font_sizes/font_size = 50
+text = "TENTATIVA"
+horizontal_alignment = 1
 
 [node name="Chao" type="StaticBody2D" parent="." unique_id=54532234]
 position = Vector2(-2, 2)
@@ -433,8 +462,39 @@ frame_progress = 0.20875499
 position = Vector2(1428, 751)
 shape = SubResource("RectangleShape2D_hffhq")
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2041663666]
+visible = false
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1567427664]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("13_se2tv")
+
+[node name="BotaoNao" type="Button" parent="CanvasLayer" unique_id=1780083133]
+anchors_preset = -1
+anchor_right = 0.004
+offset_left = 344.0
+offset_top = 613.0
+offset_right = 836.8
+offset_bottom = 786.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_oqp75")
+
+[node name="BotaoSim" type="Button" parent="CanvasLayer" unique_id=742010170]
+anchors_preset = -1
+anchor_right = 0.004
+offset_left = 904.0
+offset_top = 613.0
+offset_right = 1396.8
+offset_bottom = 786.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_se2tv")
+
 [connection signal="body_entered" from="HBoxContainer/Antes/AreaAntes" to="." method="_on_area_antes_body_entered"]
-[connection signal="body_entered" from="HBoxContainer/VBoxContainer3/Yes2Button/AreaYes" to="." method="_on_area_yes_body_entered"]
 [connection signal="body_entered" from="HBoxContainer/Depois/AreaDepois" to="." method="_on_area_depois_body_entered"]
+[connection signal="body_entered" from="Yes2Button/AreaYes" to="." method="_on_area_yes_body_entered"]
 [connection signal="body_entered" from="Restart/AreaRestart" to="." method="_on_area_restart_body_entered"]
 [connection signal="body_entered" from="CharacterBody2D/AreaPiso" to="CharacterBody2D" method="_on_area_piso_body_entered"]
+[connection signal="pressed" from="CanvasLayer/BotaoNao" to="." method="_on_botao_nao_pressed"]
+[connection signal="pressed" from="CanvasLayer/BotaoSim" to="." method="_on_botao_sim_pressed"]
