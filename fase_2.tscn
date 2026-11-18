@@ -165,7 +165,11 @@ size = Vector2(69, 65)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oqp75"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_odyx2"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_se2tv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8e7y0"]
 
 [node name="Control" type="Control" unique_id=1771902197]
 layout_mode = 3
@@ -490,6 +494,7 @@ offset_top = 613.0
 offset_right = 836.8
 offset_bottom = 786.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_oqp75")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_odyx2")
 
 [node name="BotaoSim" type="Button" parent="CanvasLayer" unique_id=742010170]
 anchors_preset = -1
@@ -499,6 +504,7 @@ offset_top = 613.0
 offset_right = 1396.8
 offset_bottom = 786.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_se2tv")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_8e7y0")
 
 [connection signal="body_entered" from="HBoxContainer/Antes/AreaAntes" to="." method="_on_area_antes_body_entered"]
 [connection signal="body_entered" from="HBoxContainer/Depois/AreaDepois" to="." method="_on_area_depois_body_entered"]

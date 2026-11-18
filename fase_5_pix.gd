@@ -517,15 +517,7 @@ func _concluir() -> void:
 	if concluido:
 		return
 	concluido = true
-	fase_concluida.emit()
-	if not proxima_fase.is_empty():
-		get_tree().change_scene_to_file(proxima_fase)
-		return
-	var tela := _base_janela("DHC  /  Fim do protótipo")
-	_rotulo(tela, "PORTA 02 / ACESSO LIBERADO", Rect2(150, 155, 1150, 70), 37, Color("237765"))
-	_rotulo(tela, "Você encontrou o download oficial e concluiu o Pix.\n\nDownloads falsos: %d\nContatos com vírus: %d\n\nAnúncios imitam ações legítimas para desviar sua atenção.\nConferir a origem do arquivo fez a diferença." % [falhas, danos], Rect2(150, 260, 1150, 330), 25, Color("375c60"))
-	_botao(tela, "Jogar novamente", Rect2(150, 630, 440, 60), _reiniciar, Color("237765"))
-	_botao(tela, "Explorar o mapa", Rect2(750, 630, 440, 60), _fechar_janela, Color("586878"))
+	get_tree().change_scene_to_file("res://fase_7.tscn")
 
 func _reiniciar() -> void:
 	get_tree().reload_current_scene()
