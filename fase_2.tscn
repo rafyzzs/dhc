@@ -473,7 +473,6 @@ position = Vector2(1435.5, 812.5)
 shape = SubResource("RectangleShape2D_lw6g8")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2041663666]
-visible = false
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1567427664]
 anchors_preset = 15
