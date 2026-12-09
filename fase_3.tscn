@@ -316,6 +316,9 @@ theme_override_fonts/font = ExtResource("2_1lkm3")
 theme_override_font_sizes/font_size = 100
 text = "NÃO"
 
+[node name="AudioPingos" type="AudioStreamPlayer" parent="." unique_id=1636177584]
+bus = &"AudioPingos"
+
 [connection signal="pressed" from="Confirmar" to="." method="_on_confirmar_pressed"]
 [connection signal="pressed" from="CanvasLayer/BotaoNao" to="." method="_on_botao_nao_pressed"]
 [connection signal="pressed" from="CanvasLayer/BotaoSim" to="." method="_on_botao_sim_pressed"]

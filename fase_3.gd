@@ -5,6 +5,10 @@ extends Control
 @onready var check_advanced = $ModoAvancado
 @onready var slider_angulo = $Slider2
 @onready var btn_submit = $Confirmar
+@onready var audio_pingos: AudioStreamPlayer = $AudioPingos
+
+var playback_pingo: AudioStreamGeneratorPlayback
+var timer_pingo: float = 2.0
 
 # O Container inteiro agora é o protagonista das transformações
 @onready var container_telefone = $ContainerTelefone
@@ -71,6 +75,40 @@ func _ready():
 	
 	gerar_novo_numero_alvo()
 	atualizar_texto_telefone(0)
+	configurar_pingos()
+	
+func configurar_pingos() -> void:
+	var gerador = AudioStreamGenerator.new()
+	gerador.mix_rate = 44100.0
+	gerador.buffer_length = 0.25
+	audio_pingos.stream = gerador
+	audio_pingos.volume_db = -8.0
+	audio_pingos.play()
+	playback_pingo = audio_pingos.get_stream_playback()
+
+func tocar_gota_agua() -> void:
+	if not playback_pingo:
+		return
+	
+	var sample_rate: float = 44100.0
+	var duracao: float = 0.08 # 80 milissegundos por gota
+	var total_frames: int = int(sample_rate * duracao)
+	
+	# Frequência inicial aleatória para cada gota soar única (entre 550Hz e 950Hz)
+	var freq_inicial: float = randf_range(550.0, 950.0)
+	var freq_final: float = freq_inicial * 2.3 # O "plim" da bolha subindo de tom
+	var fase: float = 0.0
+	
+	for i in range(total_frames):
+		var t: float = float(i) / float(total_frames)
+		# Envelope: ataque rápido e decaimento suave
+		var envelope: float = sin(t * PI) * pow(1.0 - t, 1.5)
+		# Sobe a frequência exponencialmente
+		var freq_atual: float = lerp(freq_inicial, freq_final, t * t)
+		
+		fase += freq_atual / sample_rate
+		var amostra: float = sin(fase * TAU) * envelope * 0.5
+		playback_pingo.push_frame(Vector2(amostra, amostra))
 
 func _process(delta):
 	if segurando_mais or segurando_menos:
@@ -84,6 +122,12 @@ func _process(delta):
 				slider_principal.value += incremento
 			elif segurando_menos:
 				slider_principal.value -= incremento
+# Dentro de _process(delta):
+	timer_pingo -= delta
+	if timer_pingo <= 0.0:
+		tocar_gota_agua()
+		# Próximo pingo cai entre 1.5 e 5.5 segundos
+		timer_pingo = randf_range(1.5, 5.5)
 
 func _on_btn_menos_down():
 	segurando_menos = true
