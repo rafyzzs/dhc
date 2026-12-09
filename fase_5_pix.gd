@@ -6,6 +6,17 @@ signal fase_concluida
 
 const Jogador = preload("res://fase_pix_personagem.gd")
 const VisualRetro = preload("res://fase_pix_visual.gd")
+@onready var musica_mario: AudioStreamPlayer = $MusicaMario
+@onready var som_pulo: AudioStreamPlayer = $Pulo
+@onready var som_goorba: AudioStreamPlayer = $Goorba
+@onready var som_cano: AudioStreamPlayer = $Cano
+@onready var som_moeda: AudioStreamPlayer = $Moeda
+
+const AUDIO_MUSICA = preload("res://assets/audios/Super Mario Bros. Theme Song.mp3")
+const AUDIO_PULO = preload("res://assets/audios/Jump.mp3")
+const AUDIO_GOORBA = preload("res://assets/audios/Goorba.mp3")
+const AUDIO_CANO = preload("res://assets/audios/Cano.mp3")
+const AUDIO_MOEDA = preload("res://assets/audios/Coin.mp3")
 const FUNDO := Color("101b2b")
 const TEXTO := Color("e8f0f6")
 const VERDE := Color("65e5b0")
@@ -49,6 +60,7 @@ var moedas_coletadas := 0
 var moedas_pegas: Dictionary = {}
 var mensagem: Label
 var saindo := false
+var estava_no_chao := true
 
 # As mesmas medidas são usadas pelo desenho e pelas colisões.
 const CANOS: Array[Rect2] = [Rect2(490, 572, 80, 88), Rect2(900, 540, 80, 120)]
@@ -95,6 +107,15 @@ func _ready() -> void:
 	for i in range(VIDAS_MAXIMAS):
 		icones_vida.append(_rotulo(coracoes, "♥", Rect2(i * 36, 0, 34, 38), 29))
 	_atualizar_coracoes()
+	
+	musica_mario.stream = AUDIO_MUSICA
+	musica_mario.stream.loop = true
+	musica_mario.play()
+
+	som_pulo.stream = AUDIO_PULO
+	som_goorba.stream = AUDIO_GOORBA
+	som_cano.stream = AUDIO_CANO
+	som_moeda.stream = AUDIO_MOEDA
 
 func _atualizar_coracoes() -> void:
 	coracoes.visible = sala or is_instance_valid(janela) or not inimigos.is_empty() or danos > 0
@@ -164,11 +185,16 @@ func _process(delta: float) -> void:
 	if saindo:
 		return
 	if not jogador.bloqueado:
+		var no_chao := jogador.is_on_floor()
+		if estava_no_chao and not no_chao and jogador.velocity.y < -150.0:
+			som_pulo.play(0.5)
+		estava_no_chao = no_chao
 		for i in range(moedas.size() - 1, -1, -1):
 			if jogador.position.distance_to(moedas[i]) < 43:
 				moedas_pegas[Vector3(moedas[i].x, moedas[i].y, 1 if sala else 0)] = true
 				moedas.remove_at(i)
 				moedas_coletadas += 1
+				som_moeda.play(0.3)
 		if not sala and _tocando_bandeira():
 			_voltar_ao_inicio()
 			return
@@ -209,6 +235,9 @@ func _voltar_fase_anterior() -> void:
 		return
 	saindo = true
 	jogador.bloqueado = true
+	musica_mario.stop()
+	som_cano.play()
+	await get_tree().create_timer(0.8).timeout
 	get_tree().change_scene_to_file("res://fase_4_volume.tscn")
 
 func _voltar_ao_inicio() -> void:
@@ -311,6 +340,7 @@ func _atualizar_inimigos(delta: float) -> void:
 			if jogador.velocity.y > 70.0 and jogador.position.y < pos.y - 25.0:
 				inimigos.remove_at(i)
 				jogador.velocity.y = -440.0
+				som_goorba.play(0.3)
 			elif jogador.invulneravel <= 0.0:
 				danos += 1
 				_atualizar_coracoes()
@@ -337,6 +367,7 @@ func _atacar() -> void:
 		var pos: Vector2 = inimigos[i].pos
 		if jogador.position.distance_to(pos) < 125:
 			inimigos.remove_at(i)
+			som_goorba.play(0.3)
 	if havia_inimigos and inimigos.is_empty():
 		_sistema_limpo()
 

@@ -1,6 +1,21 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://b0gxogf7sm8ct"]
 
-[ext_resource type="Script" path="res://fase_5_pix.gd" id="1"]
+[ext_resource type="Script" uid="uid://d0twglkiiqk0w" path="res://fase_5_pix.gd" id="1"]
+[ext_resource type="AudioStream" uid="uid://dlyichlfx2258" path="res://assets/audios/Super Mario Bros. Theme Song.mp3" id="2_7pm5m"]
 
-[node name="FasePix" type="Node2D"]
+[node name="FasePix" type="Node2D" unique_id=626595982]
 script = ExtResource("1")
+
+[node name="MusicaMario" type="AudioStreamPlayer" parent="." unique_id=172751599]
+stream = ExtResource("2_7pm5m")
+autoplay = true
+
+[node name="Pulo" type="AudioStreamPlayer" parent="." unique_id=1963225508]
+
+[node name="Goorba" type="AudioStreamPlayer" parent="." unique_id=448921006]
+volume_db = 23.5
+
+[node name="Cano" type="AudioStreamPlayer" parent="." unique_id=1122633492]
+
+[node name="Moeda" type="AudioStreamPlayer" parent="." unique_id=1108659146]
+max_polyphony = 4
