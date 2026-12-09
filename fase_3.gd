@@ -1,5 +1,6 @@
 extends Control
 
+@onready var label_alvo = $Label2
 @onready var label_telefone = $LabelTelefone
 @onready var check_advanced = $ModoAvancado
 @onready var slider_angulo = $Slider2
@@ -34,6 +35,7 @@ var ddds_validos = [
 
 var total_ddds: int
 var max_combinacoes: int
+var numero_alvo: int = 0
 var posicao_inicial_container: Vector2
 
 func _ready():
@@ -67,6 +69,7 @@ func _ready():
 		canvas_confirmacao.visible = false
 		canvas_confirmacao.process_mode = Node.PROCESS_MODE_ALWAYS
 	
+	gerar_novo_numero_alvo()
 	atualizar_texto_telefone(0)
 
 func _process(delta):
@@ -99,7 +102,13 @@ func _on_btn_up():
 func _on_slider_principal_changed(valor: float):
 	atualizar_texto_telefone(int(valor))
 
-func atualizar_texto_telefone(valor_absoluto: int):
+func gerar_novo_numero_alvo():
+	var ddd_aleatorio = randi_range(0, total_ddds - 1)
+	var numero_aleatorio = randi_range(0, 99_999_999)
+	numero_alvo = ddd_aleatorio * 100_000_000 + numero_aleatorio
+	label_alvo.text = formatar_numero(numero_alvo)
+
+func formatar_numero(valor_absoluto: int) -> String:
 	var ddd_index = valor_absoluto / 100_000_000
 	var numero_final = valor_absoluto % 100_000_000
 
@@ -108,10 +117,15 @@ func atualizar_texto_telefone(valor_absoluto: int):
 		numero_final = 99_999_999
 
 	var ddd = ddds_validos[ddd_index]
-	var primeira_parte = numero_final / 10000
-	var segunda_parte = numero_final % 10000
+	return "(%02d) 9%08d" % [ddd, numero_final]
 
-	label_telefone.text = "Celular: (%02d) 9%04d-%04d" % [ddd, primeira_parte, segunda_parte]
+func atualizar_texto_telefone(valor_absoluto: int):
+	var texto_atual = formatar_numero(valor_absoluto)
+	label_telefone.text = "Celular: " + texto_atual
+	
+	var corresponde = (valor_absoluto == numero_alvo) or (texto_atual == label_alvo.text)
+	btn_submit.disabled = not corresponde
+	btn_submit.modulate.a = 1.0 if corresponde else 0.5
 
 func _on_advanced_toggled(ativado: bool):
 	if ativado:
@@ -129,6 +143,9 @@ func _on_slider_angulo_changed(valor: float):
 
 # --- AO CLICAR EM CONFIRMAR ---
 func _on_confirmar_pressed() -> void:
+	if btn_submit.disabled:
+		return
+		
 	get_tree().paused = true # Pausa o jogo
 	if canvas_confirmacao:
 		canvas_confirmacao.visible = true # Mostra o painel de confirmação

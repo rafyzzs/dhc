@@ -118,24 +118,38 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.040000003
-offset_left = -514.0
-offset_top = 131.0
-offset_right = 528.0
-offset_bottom = 167.0
+offset_left = -394.0
+offset_top = 47.0
+offset_right = 464.0
+offset_bottom = 83.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_1lkm3")
 theme_override_font_sizes/font_size = 54
-text = "INSIRA SEU NÚMERO DE CELULAR"
+text = "INSIRA O NÚMERO ABAIXO"
+
+[node name="Label2" type="Label" parent="." unique_id=1730547145]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = -224.0
+offset_top = 137.0
+offset_right = 157.0
+offset_bottom = 173.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 54
 
 [node name="LabelTelefone" type="Label" parent="." unique_id=1682471398]
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -187.0
-offset_top = 213.0
-offset_right = 192.0
-offset_bottom = 276.0
+offset_left = -189.0
+offset_top = 245.0
+offset_right = 190.0
+offset_bottom = 308.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_1lkm3")
 theme_override_font_sizes/font_size = 30

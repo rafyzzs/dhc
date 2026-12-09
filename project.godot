@@ -24,7 +24,6 @@ GameManager="*uid://ccywc5vgvq42q"
 window/size/viewport_width=1800
 window/size/viewport_height=900
 window/size/mode=2
-window/size/borderless=true
 window/stretch/mode="canvas_items"
 window/stretch/aspect="ignore"
 
