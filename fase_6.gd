@@ -1,18 +1,18 @@
 extends Control
 
-@onready var bola: RigidBody2D = $Bola # Mude para $Node2D se não renomeou
+@onready var overlay_crt: ColorRect = get_node_or_null("OverlayCRT")
+@onready var bola: RigidBody2D = $Bola
 @onready var botao_soltar: Button = $Soltar
 
-# Guarda a posição inicial caso precise resetar
 var posicao_inicial: Vector2
+var ja_caiu: bool = false
 
 func _ready() -> void:
-	# Garante que a bola comece congelada no topo
 	bola.freeze = true
 	posicao_inicial = bola.position
 
-# Sinal conectado do botão "Soltar" (pressed)
 func _on_soltar_pressed() -> void:
+	ja_caiu = false
 	bola.position.x = posicao_inicial.x + randf_range(-25.0, 25.0)
 	
 	bola.freeze = false
@@ -20,32 +20,45 @@ func _on_soltar_pressed() -> void:
 	
 	var empurrao_lateral = randf_range(-80.0, 80.0)
 	bola.apply_central_impulse(Vector2(empurrao_lateral, 0))
-	
 	bola.apply_torque_impulse(randf_range(-500.0, 500.0))
 
 # Caixa Verde da Esquerda (NÃO)
 func _on_caixa_n_body_entered(body: Node2D) -> void:
-	if body == bola:
+	if body == bola and not ja_caiu:
+		ja_caiu = true
 		ir_para_fase_1()
 
 # Caixa do Meio (SIM)
 func _on_caixa_n_3_body_entered(body: Node2D) -> void:
-	if body == bola:
+	if body == bola and not ja_caiu:
+		ja_caiu = true
 		ir_para_fase_final()
 
 # Caixa Verde da Direita (NÃO)
 func _on_caixa_n_2_body_entered(body: Node2D) -> void:
-	if body == bola:
+	if body == bola and not ja_caiu:
+		ja_caiu = true
 		ir_para_fase_1()
 
-
 func ir_para_fase_1() -> void:
-	# Pequena pausa de 0.5s para o jogador ver onde a bola caiu
 	await get_tree().create_timer(0.5).timeout
-	# Verifique se o caminho do arquivo .tscn está exato conforme seu projeto
-	get_tree().change_scene_to_file("res://transições/transicao_nivel_6_1.tscn")
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://transições/transicao_nivel_6_1.tscn")
 
 func ir_para_fase_final() -> void:
 	await get_tree().create_timer(0.5).timeout
-	# Ajuste o nome do arquivo para o nome exato da sua fase final
-	get_tree().change_scene_to_file("res://transições/transicao_nivel_6_fim.tscn")
+	if not is_inside_tree():
+		return
+	
+	# Se você adicionou o OverlayCRT na Fase 6, ele desliga a tela antes de trocar
+	if overlay_crt and overlay_crt.material is ShaderMaterial:
+		var tween = create_tween()
+		tween.tween_method(
+			func(v: float): overlay_crt.material.set_shader_parameter("progresso", v),
+			0.0, 1.0, 1.0
+		).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+		tween.tween_interval(0.8)
+		await tween.finished
+	
+	if is_inside_tree():
+		get_tree().change_scene_to_file("res://fase_final.tscn")
