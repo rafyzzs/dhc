@@ -15,6 +15,10 @@ run/main_scene="uid://bvxebi1eqsjmw"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://burrag3e83pcr"
+
 [autoload]
 
 GameManager="*uid://ccywc5vgvq42q"
