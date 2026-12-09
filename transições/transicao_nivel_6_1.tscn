@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d10r1hhcb7dvl"]
 
 [ext_resource type="Script" uid="uid://ckc8yd3xqafb4" path="res://transições/transicao_nivel_6_1.gd" id="1_emtq7"]
-[ext_resource type="VideoStream" uid="uid://biaqj12n82wsj" path="res://artes/Transições/Vídeo-Nivel-Mal-Final.ogv" id="2_43v2b"]
+[ext_resource type="VideoStream" uid="uid://dp3xjajjpw8c8" path="res://artes/Transições/Tela-Cancelando.ogv" id="2_43v2b"]
 
 [node name="transicao_nivel_6_1" type="Control" unique_id=656856957]
 layout_mode = 3
