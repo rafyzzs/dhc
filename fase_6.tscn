@@ -4,6 +4,8 @@
 [ext_resource type="VideoStream" uid="uid://c4q3phx5l65wm" path="res://artes/Cenarios/Tela6.ogv" id="2_gvbjw"]
 [ext_resource type="FontFile" uid="uid://bh61nujypob0k" path="res://fontes/chicken_pie/CHICKEN Pie.ttf" id="3_og30b"]
 [ext_resource type="Texture2D" uid="uid://4q5pwg7kxbt3" path="res://assets/bola_realista.webp" id="4_yaeok"]
+[ext_resource type="Shader" uid="uid://cvesh3b2mvheu" path="res://fase_6.gdshader" id="5_6eqgj"]
+[ext_resource type="AudioStream" uid="uid://de0ln70cw11hw" path="res://assets/audios/AugustUnderground.mp3" id="6_rpdui"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wb11u"]
 radius = 136.52838
@@ -24,6 +26,13 @@ b = Vector2(243, 88)
 [sub_resource type="SegmentShape2D" id="SegmentShape2D_sxrvp"]
 a = Vector2(357, 544)
 b = Vector2(2, -3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ahknw"]
+shader = ExtResource("5_6eqgj")
+shader_parameter/opacidade = 0.35
+shader_parameter/intensidade_chiado = 0.22
+shader_parameter/intensidade_tremor = 0.003
+shader_parameter/intensidade_scanlines = 0.18
 
 [node name="Control" type="Control" unique_id=127539789]
 layout_mode = 3
@@ -233,6 +242,21 @@ shape = SubResource("SegmentShape2D_wb11u")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=1951635468]
 position = Vector2(989, 234)
 shape = SubResource("SegmentShape2D_sxrvp")
+
+[node name="EfeitoTV" type="CanvasLayer" parent="." unique_id=159054922]
+
+[node name="ChuvaTV" type="ColorRect" parent="EfeitoTV" unique_id=287885057]
+material = SubResource("ShaderMaterial_ahknw")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=552913140]
+stream = ExtResource("6_rpdui")
+autoplay = true
 
 [connection signal="pressed" from="Soltar" to="." method="_on_soltar_pressed"]
 [connection signal="body_entered" from="CaixaN" to="." method="_on_caixa_n_body_entered"]

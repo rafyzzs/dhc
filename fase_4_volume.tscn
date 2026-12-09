@@ -102,17 +102,6 @@ offset_bottom = 882.825
 texture_normal = ExtResource("2_q0fkl")
 stretch_mode = 5
 
-[node name="HiddenInstructionLabel" type="Label" parent="." unique_id=1265422933]
-layout_mode = 0
-offset_left = 794.0
-offset_top = 843.0
-offset_right = 1359.0
-offset_bottom = 873.0
-theme_override_fonts/font = ExtResource("5_pxyct")
-theme_override_font_sizes/font_size = 6
-text = "*Multiplique a resposta final por -1."
-horizontal_alignment = 2
-
 [node name="AudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1733001016]
 bus = &"VozMacabra"
 
@@ -162,3 +151,13 @@ theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="HiddenInstructionLabel" type="Label" parent="CamadaEquacao" unique_id=1265422933]
+offset_left = 794.0
+offset_top = 843.0
+offset_right = 1359.0
+offset_bottom = 873.0
+theme_override_fonts/font = ExtResource("5_pxyct")
+theme_override_font_sizes/font_size = 6
+text = "*Multiplique a resposta final por -1."
+horizontal_alignment = 2

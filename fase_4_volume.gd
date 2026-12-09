@@ -6,7 +6,7 @@ extends Control
 @onready var confirm_button: Button = $ConfirmButton
 @onready var instruction_label: Label = $InstructionLabel
 @onready var flower_button: TextureButton = $FlowerButton
-@onready var hidden_instruction_label: Label = $HiddenInstructionLabel
+@onready var hidden_instruction_label: Label = $CamadaEquacao/HiddenInstructionLabel
 @onready var subtitle_label: Label = $CamadaEquacao/SubtitlePanel/SubtitleLabel
 @onready var audio_player: AudioStreamPlayer = $AudioPlayer
 @onready var glitch_overlay: ColorRect = $EfeitosTela/GlitchOverlay
@@ -23,7 +23,7 @@ var equacoes = [
 	{"pergunta": "5 x 5 = ?", "resposta": 25},
 	{"pergunta": "1 + 2 x 5 = ?", "resposta": 11},
 	{"pergunta": "13 × 9 = ?", "resposta": 117},
-	{"pergunta": "(-9 × 4) + 11 = ?", "resposta": -25},
+	{"pergunta": "(-9 × 4) + 11 = ?", "resposta": 25},
 	{"pergunta": "3x + 7 = 28. Quanto vale x?", "resposta": 7},
 	{"pergunta": "x² - 9x + 20 = 0. Qual a maior raiz?", "resposta": 5},
 	{"pergunta": "8 × 7 = ?", "resposta": 56}
