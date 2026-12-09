@@ -1,0 +1,304 @@
+[gd_scene format=3 uid="uid://cjleip7dyfdxg"]
+
+[ext_resource type="FontFile" uid="uid://m31tc3y6h8mt" path="res://fontes/Uncial_Antiqua/UncialAntiqua-Regular.ttf" id="2_1lkm3"]
+[ext_resource type="Texture2D" uid="uid://ckoogqv48che6" path="res://artes/Cenarios/d567ef174742507.64a778db60d84.jpeg" id="2_5io7x"]
+[ext_resource type="Texture2D" uid="uid://2iamp3lj6p15" path="res://artes/UI/DarkFantasy2.png" id="4_1lkm3"]
+[ext_resource type="Texture2D" uid="uid://reu64qfx6t8m" path="res://artes/Cenarios/ConfirmarResposta2.png" id="5_5io7x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8fa43"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(307, 252, 80, 81)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1lkm3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fhrjq"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(307, 339, 80, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s08me"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(307, 252, 80, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_io2li"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tumiv"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(399, 160, 38, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6it8"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(313, 154, 30, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q333"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(308, 103, 248, 42)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7lhsf"]
+content_margin_top = 32.0
+content_margin_bottom = 5.0
+texture = SubResource("AtlasTexture_5q333")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6dsjy"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(294, 40, 275, 55)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3od8"]
+texture = SubResource("AtlasTexture_6dsjy")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1lkm3"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(294, 40, 275, 55)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6dsjy"]
+texture = SubResource("AtlasTexture_1lkm3")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lw6g8"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(16, 336, 256, 88)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbymy"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(32, 120, 120, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_aixl7"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(399, 160, 38, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nr2k5"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(399, 160, 38, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5io7x"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(308, 103, 248, 42)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5io7x"]
+texture = SubResource("AtlasTexture_5io7x")
+texture_margin_left = 200.0
+texture_margin_top = 40.0
+texture_margin_right = 200.0
+axis_stretch_horizontal = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7lhsf"]
+atlas = ExtResource("4_1lkm3")
+region = Rect2(156, 125, 108, 81)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jbymy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cs00v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_5io7x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7lhsf"]
+
+[node name="Control" type="Control" unique_id=1012538455]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1108280882]
+modulate = Color(0.13174233, 0.13174233, 0.13174233, 1)
+self_modulate = Color(0.82947975, 0.8294798, 0.82947975, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_5io7x")
+
+[node name="Label" type="Label" parent="." unique_id=1685475417]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = -514.0
+offset_top = 131.0
+offset_right = 528.0
+offset_bottom = 167.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 54
+text = "INSIRA SEU NÚMERO DE CELULAR"
+
+[node name="LabelTelefone" type="Label" parent="." unique_id=1682471398]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -187.0
+offset_top = 213.0
+offset_right = 192.0
+offset_bottom = 276.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 30
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ModoAvancado" type="CheckBox" parent="." unique_id=835449768]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -213.0
+offset_top = -30.0
+offset_right = 279.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 35
+theme_override_icons/icon = SubResource("AtlasTexture_8fa43")
+theme_override_styles/normal = SubResource("StyleBoxTexture_1lkm3")
+theme_override_icons/checked = SubResource("AtlasTexture_fhrjq")
+theme_override_icons/unchecked = SubResource("AtlasTexture_s08me")
+text = "Modo Avançado"
+icon = SubResource("AtlasTexture_io2li")
+
+[node name="Slider2" type="HSlider" parent="." unique_id=2032469619]
+layout_mode = 0
+offset_left = 837.0
+offset_top = 522.0
+offset_right = 999.0
+offset_bottom = 571.0
+theme_override_icons/grabber = SubResource("AtlasTexture_tumiv")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_r6it8")
+theme_override_styles/slider = SubResource("StyleBoxTexture_7lhsf")
+theme_override_styles/grabber_area = SubResource("StyleBoxTexture_h3od8")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxTexture_6dsjy")
+
+[node name="Confirmar" type="TextureButton" parent="." unique_id=2086555596]
+layout_mode = 0
+offset_left = 793.0
+offset_top = 627.0
+offset_right = 1070.0
+offset_bottom = 722.0
+texture_normal = SubResource("AtlasTexture_lw6g8")
+
+[node name="ContainerTelefone" type="HBoxContainer" parent="." unique_id=1293370732]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -97.0
+offset_top = -117.0
+offset_right = 97.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 42
+
+[node name="BtnMenos" type="TextureButton" parent="ContainerTelefone" unique_id=490014249]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_jbymy")
+
+[node name="SliderPrincipal" type="HSlider" parent="ContainerTelefone" unique_id=155636523]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_icons/grabber = SubResource("AtlasTexture_aixl7")
+theme_override_icons/grabber_highlight = SubResource("AtlasTexture_nr2k5")
+theme_override_styles/slider = SubResource("StyleBoxTexture_5io7x")
+
+[node name="BtnMais" type="TextureButton" parent="ContainerTelefone" unique_id=1447326982]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture_normal = SubResource("AtlasTexture_7lhsf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1455214479]
+layout_mode = 0
+offset_left = 992.0
+offset_top = 334.0
+offset_right = 992.0
+offset_bottom = 417.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=346627668]
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=1179974286]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_5io7x")
+
+[node name="BotaoNao" type="Button" parent="CanvasLayer" unique_id=1977362925]
+anchors_preset = -1
+anchor_right = 0.004
+offset_left = 344.0
+offset_top = 613.0
+offset_right = 836.8
+offset_bottom = 786.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jbymy")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_cs00v")
+
+[node name="BotaoSim" type="Button" parent="CanvasLayer" unique_id=41306958]
+anchors_preset = -1
+anchor_right = 0.004
+offset_left = 906.0
+offset_top = 624.0
+offset_right = 1382.8
+offset_bottom = 774.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_5io7x")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_7lhsf")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1922827935]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = -671.0
+offset_top = 277.0
+offset_right = 386.0
+offset_bottom = 426.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 68
+text = "               DESEJA CONFIRMAR 
+                       A RESPOSTA?"
+
+[node name="Label2" type="Label" parent="CanvasLayer" unique_id=275350259]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = 122.0
+offset_top = 628.0
+offset_right = 360.0
+offset_bottom = 739.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 100
+text = "SIM"
+
+[node name="Label3" type="Label" parent="CanvasLayer" unique_id=639514096]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.040000003
+offset_left = -431.0
+offset_top = 640.0
+offset_right = -193.0
+offset_bottom = 751.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_1lkm3")
+theme_override_font_sizes/font_size = 100
+text = "NÃO"
+
+[connection signal="pressed" from="Confirmar" to="." method="_on_confirmar_pressed"]
+[connection signal="pressed" from="CanvasLayer/BotaoNao" to="." method="_on_botao_nao_pressed"]
+[connection signal="pressed" from="CanvasLayer/BotaoSim" to="." method="_on_botao_sim_pressed"]

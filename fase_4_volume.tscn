@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://dyftqi3w88bhg" path="res://assets/flor.png" id="2_q0fkl"]
 [ext_resource type="FontFile" uid="uid://dvniro6cysslr" path="res://upheaval/upheavtt.ttf" id="3_1ar3u"]
 [ext_resource type="FontFile" uid="uid://8a8g8y17kmul" path="res://stairsnslabs/stairsnslabs.ttf" id="5_pxyct"]
+[ext_resource type="Shader" uid="uid://dmluaoquvkavr" path="res://fase_4_volume.gdshader" id="6_y7sn4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ahknw"]
+shader = ExtResource("6_y7sn4")
+shader_parameter/intensidade = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_635nj"]
 bg_color = Color(0, 0, 0, 0.6)
@@ -52,20 +57,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_1ar3u")
 theme_override_font_sizes/font_size = 47
 text = "VOLUME DO JOGO"
-
-[node name="EquationLabel" type="Label" parent="." unique_id=1744450815]
-layout_mode = 0
-offset_left = 600.0
-offset_top = 336.0
-offset_right = 1200.0
-offset_bottom = 416.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_1ar3u")
-theme_override_font_sizes/font_size = 48
-text = "5 + 3 = ?"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
 
 [node name="AnswerInput" type="LineEdit" parent="." unique_id=1975407701]
 layout_mode = 0
@@ -122,15 +113,45 @@ theme_override_font_sizes/font_size = 6
 text = "*Multiplique a resposta final por -1."
 horizontal_alignment = 2
 
-[node name="SubtitlePanel" type="Panel" parent="." unique_id=899013343]
-layout_mode = 0
+[node name="AudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1733001016]
+bus = &"VozMacabra"
+
+[node name="EfeitosTela" type="CanvasLayer" parent="." unique_id=1140112879]
+layer = 0
+
+[node name="GlitchOverlay" type="ColorRect" parent="EfeitosTela" unique_id=1854686529]
+material = SubResource("ShaderMaterial_ahknw")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CamadaEquacao" type="CanvasLayer" parent="." unique_id=423112875]
+layer = 2
+
+[node name="EquationLabel" type="Label" parent="CamadaEquacao" unique_id=1744450815]
+offset_left = 600.0
+offset_top = 336.0
+offset_right = 1200.0
+offset_bottom = 416.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_1ar3u")
+theme_override_font_sizes/font_size = 48
+text = "5 + 3 = ?"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="SubtitlePanel" type="Panel" parent="CamadaEquacao" unique_id=899013343]
 offset_left = 343.0
 offset_top = 694.0
 offset_right = 1455.0
 offset_bottom = 804.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_635nj")
 
-[node name="SubtitleLabel" type="Label" parent="SubtitlePanel" unique_id=1543334229]
+[node name="SubtitleLabel" type="Label" parent="CamadaEquacao/SubtitlePanel" unique_id=1543334229]
 layout_mode = 0
 offset_left = 7.0
 offset_top = 6.0
@@ -141,5 +162,3 @@ theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
-
-[node name="AudioPlayer" type="AudioStreamPlayer" parent="." unique_id=1733001016]
