@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ca6cykayb4oih" path="res://assets/botaoretro.png" id="5_1odsn"]
 [ext_resource type="Texture2D" uid="uid://4q5pwg7kxbt3" path="res://assets/bola_realista.webp" id="5_80gec"]
 [ext_resource type="Texture2D" uid="uid://dsyhqp21e44cy" path="res://assets/botaoretrohover.png" id="5_gl783"]
+[ext_resource type="AudioStream" uid="uid://dyco3jp5m76qr" path="res://assets/audios/ReTheme.mp3" id="7_gl783"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wb11u"]
 
@@ -153,6 +154,10 @@ theme_override_styles/pressed = SubResource("StyleBoxEmpty_57co3")
 theme_override_styles/hover = SubResource("StyleBoxEmpty_300bw")
 text = "agora"
 metadata/_edit_use_anchors_ = true
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=1638605739]
+stream = ExtResource("7_gl783")
+autoplay = true
 
 [connection signal="pressed" from="TextureRect/botao nivel 1" to="." method="_on_botao_nivel_1_pressed"]
 [connection signal="pressed" from="TextureRect/botao jogar" to="." method="_on_botao_jogar_pressed"]
