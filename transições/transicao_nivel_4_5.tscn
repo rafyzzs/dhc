@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://birijbqp3oxx1"]
+
+[ext_resource type="Script" uid="uid://woabku4fda2h" path="res://transições/transicao_nivel_4_5.gd" id="1_0gh60"]
+
+[node name="transicao_nivel_4_5" type="Control" unique_id=536734650]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0gh60")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1964281569]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
