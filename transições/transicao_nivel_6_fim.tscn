@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_htpqk")
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=18668305]
+[node name="VideoStreamPlayer1" type="VideoStreamPlayer" parent="." unique_id=18668305]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,4 +23,4 @@ stream = ExtResource("2_skwgh")
 autoplay = true
 expand = true
 
-[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
+[connection signal="finished" from="VideoStreamPlayer1" to="." method="_on_video_stream_player_finished"]
