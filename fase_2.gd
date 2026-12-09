@@ -5,6 +5,12 @@ extends Control
 @onready var btn_antes = $HBoxContainer/Antes
 @onready var btn_depois = $HBoxContainer/Depois
 @onready var btn_yes = $Yes2Button
+@onready var musica_fundo: AudioStreamPlayer = $MusicaFundo
+@onready var audio_pulo: AudioStreamPlayer = $AudioPulo
+@onready var audio_goorba: AudioStreamPlayer = $AudioGoorba
+const MUSICA_MARIO = preload("res://assets/audios/Super Mario Bros. Theme Song.mp3")
+const SOM_PULO = preload("res://assets/audios/Jump.mp3")
+const SOM_GOORBA = preload("res://assets/audios/Goorba.mp3")
 
 # Referência para o CanvasLayer criado na cena
 @onready var canvas_confirmacao = $CanvasLayer 
@@ -28,6 +34,12 @@ var pode_acionar: bool = true
 var ja_interagiu_yes: bool = false
 
 func _ready():
+	# Configura e inicia a música de fundo em loop
+	if musica_fundo:
+		musica_fundo.stream = MUSICA_MARIO
+		musica_fundo.stream.loop = true
+		musica_fundo.play()
+	
 	btn_antes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	btn_depois.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	
@@ -117,3 +129,15 @@ func _on_botao_sim_pressed() -> void:
 func _on_botao_nao_pressed() -> void:
 	get_tree().paused = false
 	get_tree().change_scene_to_file("res://transições/transicao_nivel_2_3.tscn")
+	
+func tocar_pulo() -> void:
+	if audio_pulo:
+		audio_pulo.stream = SOM_PULO
+		audio_pulo.stream.loop = false
+		audio_pulo.play(0.5) # Pula os primeiros 80ms de silêncio (ajuste conforme necessário)
+
+func tocar_goorba() -> void:
+	if audio_goorba:
+		audio_goorba.stream = SOM_GOORBA
+		audio_goorba.stream.loop = false
+		audio_goorba.play(0.3)

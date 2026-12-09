@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://5yromjq56peh" path="res://character_body_2d.gd" id="11_ch500"]
 [ext_resource type="Texture2D" uid="uid://dw621h5miapvb" path="res://assets/enemies.png" id="12_se2tv"]
 [ext_resource type="Texture2D" uid="uid://dkcoctyt8cor2" path="res://artes/ConfirmarResposta1.png" id="13_se2tv"]
+[ext_resource type="AudioStream" uid="uid://dlyichlfx2258" path="res://assets/audios/Super Mario Bros. Theme Song.mp3" id="14_oqp75"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qxik6"]
 texture = ExtResource("4_2am8a")
@@ -506,6 +507,14 @@ offset_right = 1396.8
 offset_bottom = 786.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_se2tv")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_8e7y0")
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=1066597147]
+stream = ExtResource("14_oqp75")
+
+[node name="AudioPulo" type="AudioStreamPlayer" parent="." unique_id=14225616]
+
+[node name="AudioGoorba" type="AudioStreamPlayer" parent="." unique_id=45528039]
+volume_db = 20.0
 
 [connection signal="body_entered" from="HBoxContainer/Antes/AreaAntes" to="." method="_on_area_antes_body_entered"]
 [connection signal="body_entered" from="HBoxContainer/Depois/AreaDepois" to="." method="_on_area_depois_body_entered"]

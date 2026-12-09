@@ -34,6 +34,9 @@ func _on_area_piso_body_entered(body):
 		is_dead = true
 		animacao.play("stomped")
 		
+		if owner and owner.has_method("tocar_goorba"):
+			owner.tocar_goorba()
+		
 		body.velocity.y = -300
 		colisao_principal.set_deferred("disabled", true)
 		
