@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dpwnt2pbleux1"
+path="res://.godot/imported/TONYGAM3R17_mp3 (1).mp3-4ecc6d6eeeff9f0529556171f220f63a.mp3str"
+
+[deps]
+
+source_file="res://artes/Cenarios/TONYGAM3R17_mp3 (1).mp3"
+dest_files=["res://.godot/imported/TONYGAM3R17_mp3 (1).mp3-4ecc6d6eeeff9f0529556171f220f63a.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8q6sb31tlbb5"]
 
 [ext_resource type="Script" uid="uid://y7x1idsv04sq" path="res://fase_6.gd" id="1"]
-[ext_resource type="VideoStream" uid="uid://bkvgt5gxpx0vq" path="res://artes/Cenarios/Fase6.ogv" id="2_gvbjw"]
+[ext_resource type="VideoStream" uid="uid://c4q3phx5l65wm" path="res://artes/Cenarios/Tela6.ogv" id="2_gvbjw"]
 [ext_resource type="FontFile" uid="uid://bh61nujypob0k" path="res://fontes/chicken_pie/CHICKEN Pie.ttf" id="3_og30b"]
 [ext_resource type="Texture2D" uid="uid://4q5pwg7kxbt3" path="res://assets/bola_realista.webp" id="4_yaeok"]
 
