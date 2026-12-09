@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://ckoogqv48che6" path="res://artes/Cenarios/d567ef174742507.64a778db60d84.jpeg" id="2_5io7x"]
 [ext_resource type="Texture2D" uid="uid://2iamp3lj6p15" path="res://artes/UI/DarkFantasy2.png" id="4_1lkm3"]
 [ext_resource type="Texture2D" uid="uid://reu64qfx6t8m" path="res://artes/Cenarios/ConfirmarResposta2.png" id="5_5io7x"]
+[ext_resource type="AudioStream" uid="uid://bg4gkj35yk2i5" path="res://assets/audios/Dungeon.mp3" id="6_7gpko"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8fa43"]
 atlas = ExtResource("4_1lkm3")
@@ -133,10 +134,10 @@ anchors_preset = -1
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.040000003
-offset_left = -224.0
-offset_top = 137.0
-offset_right = 157.0
-offset_bottom = 173.0
+offset_left = -178.0
+offset_top = 133.0
+offset_right = 203.0
+offset_bottom = 169.0
 grow_horizontal = 2
 theme_override_fonts/font = ExtResource("2_1lkm3")
 theme_override_font_sizes/font_size = 54
@@ -318,6 +319,11 @@ text = "NÃO"
 
 [node name="AudioPingos" type="AudioStreamPlayer" parent="." unique_id=1636177584]
 bus = &"AudioPingos"
+
+[node name="MusicaFundo" type="AudioStreamPlayer" parent="." unique_id=849369100]
+stream = ExtResource("6_7gpko")
+volume_db = -1.625
+autoplay = true
 
 [connection signal="pressed" from="Confirmar" to="." method="_on_confirmar_pressed"]
 [connection signal="pressed" from="CanvasLayer/BotaoNao" to="." method="_on_botao_nao_pressed"]

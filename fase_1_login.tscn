@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cdry435fskgwa" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Containers/WoodenContainers/WoodenContainer6.png" id="5_mt0xv"]
 [ext_resource type="Texture2D" uid="uid://bd0pre38oe8ia" path="res://artes/UI/DEMO_MegaCozyUIPack_doboui - copia/DEMO_MegaCozyUIPack_doboui - copia/Containers/WoodenContainers/WoodenContainer4.png" id="5_my6fg"]
 [ext_resource type="FontFile" uid="uid://cchkydie8xj51" path="res://fontes/TrueType (one color versions)/Corvid Conspirator v1.1.ttf" id="5_v74d8"]
+[ext_resource type="AudioStream" uid="uid://phidjm2fmsw1" path="res://assets/audios/StardewValley.mp3" id="8_v74d8"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ahknw"]
 font = ExtResource("5_v74d8")
@@ -237,3 +238,7 @@ theme_override_fonts/font = ExtResource("5_v74d8")
 position = Vector2(925, 454.99997)
 scale = Vector2(7.2708335, 3.364865)
 texture = ExtResource("4_my6fg")
+
+[node name="MusicaFundo2" type="AudioStreamPlayer" parent="." unique_id=1824188827]
+stream = ExtResource("8_v74d8")
+autoplay = true
