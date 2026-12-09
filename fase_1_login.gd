@@ -107,6 +107,6 @@ func _atualizar_interface(resultados: Array):
 
 func _on_btn_cadastrar_pressed():
 	if senha_aprovada:
-		get_tree().change_scene_to_file("res://fase_2.tscn")
+		get_tree().change_scene_to_file("res://transições/transicao_nivel_1_2.tscn")
 	else:
 		print("A senha ainda possui erros!")

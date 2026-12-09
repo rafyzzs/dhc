@@ -43,9 +43,9 @@ func ir_para_fase_1() -> void:
 	# Pequena pausa de 0.5s para o jogador ver onde a bola caiu
 	await get_tree().create_timer(0.5).timeout
 	# Verifique se o caminho do arquivo .tscn está exato conforme seu projeto
-	get_tree().change_scene_to_file("res://fase_1_login.tscn")
+	get_tree().change_scene_to_file("res://transições/transicao_nivel_6_1.tscn")
 
 func ir_para_fase_final() -> void:
 	await get_tree().create_timer(0.5).timeout
 	# Ajuste o nome do arquivo para o nome exato da sua fase final
-	get_tree().change_scene_to_file("res://fase_final.tscn")
+	get_tree().change_scene_to_file("res://transições/transicao_nivel_6_fim.tscn")

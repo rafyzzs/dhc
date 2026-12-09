@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b8q6sb31tlbb5"]
 
-[ext_resource type="Script" uid="uid://y7x1idsv04sq" path="res://fase_7.gd" id="1"]
+[ext_resource type="Script" uid="uid://y7x1idsv04sq" path="res://fase_6.gd" id="1"]
 [ext_resource type="Texture2D" uid="uid://bci8u0aj757i8" path="res://artes/Cenarios/Tela Plinko.png" id="2_og30b"]
 [ext_resource type="FontFile" uid="uid://cgpick8maaj7n" path="res://fontes/chicken_pie/CHICKEN Pie.otf" id="2_p3vfi"]
 [ext_resource type="FontFile" uid="uid://bh61nujypob0k" path="res://fontes/chicken_pie/CHICKEN Pie.ttf" id="3_og30b"]

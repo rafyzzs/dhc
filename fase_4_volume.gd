@@ -169,7 +169,7 @@ func liberar_flor() -> void:
 		
 func _on_flower_button_pressed() -> void:
 	if volume_atual >= 0:
-		get_tree().change_scene_to_file("res://fase_5_pix.tscn")
+		get_tree().change_scene_to_file("res://transições/transicao_nivel_4_5.tscn")
 
 
 func reproduzir_instrucao() -> void:

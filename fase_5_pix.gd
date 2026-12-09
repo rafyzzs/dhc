@@ -517,7 +517,7 @@ func _concluir() -> void:
 	if concluido:
 		return
 	concluido = true
-	get_tree().change_scene_to_file("res://fase_7.tscn")
+	get_tree().change_scene_to_file("res://transições/transicao_nivel_5_6.tscn")
 
 func _reiniciar() -> void:
 	get_tree().reload_current_scene()

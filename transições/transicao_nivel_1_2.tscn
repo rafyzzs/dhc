@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://buf6ugsnxap73"]
 
+[ext_resource type="Script" uid="uid://chuloanxb2oqv" path="res://transições/transicao_nivel_1_2.gd" id="1_o724g"]
+[ext_resource type="VideoStream" uid="uid://cb2thcx3lc2l7" path="res://artes/Transições/Vídeo-Nivel-2-Final.ogv" id="2_lqom6"]
+
 [node name="transicao_nivel_1_2" type="Control" unique_id=1909311090]
 layout_mode = 3
 anchors_preset = 15
@@ -7,3 +10,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_o724g")
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=1907344895]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.0
+offset_right = 2587.0122
+offset_bottom = 1133.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.41053, 0.44398677)
+stream = ExtResource("2_lqom6")
+autoplay = true
+expand = true
+
+[connection signal="finished" from="VideoStreamPlayer" to="." method="_on_video_stream_player_finished"]
